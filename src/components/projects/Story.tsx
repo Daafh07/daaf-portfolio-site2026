@@ -3,10 +3,11 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { RiseWords } from "@/components/motion/RiseWords";
 import { Drip } from "./Drip";
+import { OriginLabel } from "./OriginLabel";
 
 type StoryProps = {
+  slug: string;
   name: string;
-  kind: string;
   /** The colour of this world. Dark enough for white text. */
   ink: string;
   index: number;
@@ -17,7 +18,7 @@ type StoryProps = {
 };
 
 /** One project: its name as big as it gets, its story, and something to touch. The menu takes its colour. */
-export function Story({ name, kind, ink, index, link, demo, children }: StoryProps) {
+export function Story({ slug, name, ink, index, link, demo, children }: StoryProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -52,7 +53,7 @@ export function Story({ name, kind, ink, index, link, demo, children }: StoryPro
         <h3 className="font-blur text-[clamp(38px,10.4vw,124px)] leading-[0.98]">
           <RiseWords text={name} />
         </h3>
-        <p className="mt-4 text-[17px] font-bold md:mt-6 md:text-[20px]">{kind}</p>
+        <OriginLabel slug={slug} className="mt-5 md:mt-7" />
         <div className="mt-10 grid gap-12 md:mt-16 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-20">
           <div>
             <div className="flex max-w-[27rem] flex-col gap-5 text-[17px] leading-[1.6] font-medium text-pretty md:text-[18px]">{children}</div>

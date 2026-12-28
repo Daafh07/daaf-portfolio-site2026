@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlobButton } from "@/components/BlobButton";
+import { OriginLabel } from "@/components/projects/OriginLabel";
 import { getProject, getProjects } from "@/data/getProjects";
 
 // One page per project, built ahead of time. For now a placeholder: the real pages (see the
@@ -23,7 +24,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <h1 className="font-blur text-[clamp(3rem,10vw,6rem)] leading-none" style={{ color: project.hoverLabelColor ?? project.color }}>
         {project.name}
       </h1>
-      <p className="mt-6 max-w-[443px] text-[15px] font-bold text-sub">This project page is coming soon.</p>
+      <OriginLabel slug={project.slug} className="mt-8 text-fg" />
+      <p className="mt-8 max-w-[443px] text-[15px] font-bold text-sub">This project page is coming soon.</p>
       <BlobButton href="/#work" className="mt-10">
         All projects
       </BlobButton>

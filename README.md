@@ -35,7 +35,7 @@ src/
     intro/                The intro, see below
     about/                "Who I am": one big sentence, my story, and photos you can pull and that shoot back (all the feel in PULL, in PullPhoto.tsx)
     orantir/              The way into ORANTIR's world: the D flies in, the dark page cracks and falls apart (shards.ts), and O/ unfolds to ORANTIR/. The moments are at the top of BreakThrough.tsx. Behind it OrantirWorld.tsx: what ORANTIR does, along one line that draws itself while you scroll (route.ts works out the stretches between the drawings, drawings.ts holds the drawings), and the hill with the fox that leads back to my own world
-    projects/             "Work": four projects, each a world in its own colour (Story.tsx) that wells up over the one before (Drip.tsx), with a story and one thing to touch: AdventDoors, NeedsList, AylaMemory and TileWall. Colours and texts are in Projects.tsx
+    projects/             "Work": four projects, each a world in its own colour (Story.tsx) that wells up over the one before (Drip.tsx), with a story and one thing to touch: RotaCones, NeedsList, AylaMemory and TileWall. Colours and texts are in Projects.tsx; whether a project is from ORANTIR or school is in data/origins.ts
     path/                 "How I got here": five strings, one for everything I started and still do, that you can pluck (the texts are in Path.tsx, the feel of a string in FEEL, in PathString.tsx)
     contact/              "Let's build something" (data/contact.ts has the email and the two links) and the closing wordmark
     Footer.tsx            The footer on every page: pages, the projects (from Supabase), elsewhere, colophon
@@ -52,7 +52,6 @@ src/
 public/
   hero/                   Icons around the wordmark
   ui/                     Shared UI artwork
-  projects/               The oliebol behind the doors of the advent calendar
 ```
 
 ## The intro
