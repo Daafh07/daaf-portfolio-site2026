@@ -6,10 +6,11 @@ import { getProjects } from "@/data/getProjects";
 
 // The footer, on every page: four columns (the pages, the projects, where else to find me, and how
 // this site is made) and a line under it. The pages are the ones of the menu plus Contact; the
-// projects come from the same list as the tiles. On a phone the columns wrap two by two.
+// projects come from Supabase. On a phone the columns wrap two by two.
 const PAGES = [
+  { href: "/#about", label: "About" },
+  { href: "/#orantir", label: "ORANTIR" },
   { href: "/#work", label: "Work" },
-  { href: "/#services", label: "Services" },
   { href: "/#experience", label: "Experience" },
   { href: "/#contact", label: "Contact" },
 ];
@@ -32,6 +33,7 @@ function Column({ title, index, children }: { title: string; index: number; chil
 export async function Footer() {
   const projects = await getProjects();
   const elsewhere = [
+    { label: "orantir.com", href: "https://orantir.com" },
     { label: "LinkedIn", href: CONTACT.linkedin },
     { label: "Instagram", href: CONTACT.instagram },
   ];

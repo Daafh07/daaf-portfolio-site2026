@@ -1,13 +1,11 @@
-import { WorkExperience } from "@/components/experience/WorkExperience";
+import { About } from "@/components/about/About";
 import { Contact } from "@/components/contact/Contact";
 import { Hero } from "@/components/hero/Hero";
-import { Introduction } from "@/components/introduction/Introduction";
 import { IntroSequence } from "@/components/intro/IntroSequence";
-import { HowICanHelp } from "@/components/services/HowICanHelp";
-import { Statement } from "@/components/statement/Statement";
-import { WhatIBuildWith } from "@/components/tools/WhatIBuildWith";
-import { OutsideTheBrowser } from "@/components/outside/OutsideTheBrowser";
-import { SelectedProjects } from "@/components/projects/SelectedProjects";
+import { BreakThrough } from "@/components/orantir/BreakThrough";
+import { OrantirWorld } from "@/components/orantir/OrantirWorld";
+import { Path } from "@/components/path/Path";
+import { Projects } from "@/components/projects/Projects";
 
 export default function Home() {
   return (
@@ -15,13 +13,12 @@ export default function Home() {
       <IntroSequence />
       <main>
         <Hero />
-        <Introduction />
-        <SelectedProjects />
-        <HowICanHelp />
-        <Statement />
-        <WorkExperience />
-        <WhatIBuildWith />
-        <OutsideTheBrowser />
+        <About />
+        <BreakThrough>
+          <OrantirWorld />
+        </BreakThrough>
+        <Projects />
+        <Path />
         <Contact />
       </main>
     </>

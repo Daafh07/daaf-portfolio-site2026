@@ -12,7 +12,7 @@ import { findSnapTarget, isMagneticIcon, magneticOffsets, restingBox, snapBox } 
 // tiles, the long buttons).
 const DOT_SIZE = 10;
 const RING_SIZE = 38;
-const PRESSABLE = 'a[href], button, summary, [role="button"], [data-glass-snap], [data-glass-lens]';
+const PRESSABLE = 'a[href], button, summary, [role="button"], [data-glass-snap]';
 const isPressable = (target: Element) => {
   const element = target.closest(PRESSABLE);
   return !!element && !element.matches(':disabled, [aria-disabled="true"]') && !element.closest("[inert]");
@@ -23,9 +23,6 @@ const isPressable = (target: Element) => {
 // one grows to fit it. `blend` is how much the refraction is toned down (0 = full, 1 = least).
 const HERO = { size: LENS_SIZE, blend: 0 };
 const PAGE = { size: LENS_MINI, blend: 0.55 };
-// Over a project tile (marked data-glass-lens) the lens grows into a big round one that follows
-// the pointer, so the tile is seen through it. It is not snapped to the tile.
-const PROJECT = { size: 240, blend: 0.15 };
 // On the hero the lens floats this far above the pointer (as on the reference). The mini ball is
 // centred on it, so the dot sits in its middle.
 const LIFT = 6;
@@ -155,7 +152,7 @@ export function GlassCursor() {
       pointerX = clientX;
       pointerY = clientY;
       // The big lens belongs to the hero (and to what is snapped inside it), the mini ball to the rest.
-      const wanted = (next ?? target).closest("#top") ? HERO : (next ?? target).closest("[data-glass-lens]") ? PROJECT : PAGE;
+      const wanted = (next ?? target).closest("#top") ? HERO : PAGE;
       if (!visible) {
         base = wanted;
         x = pointerX; y = pointerY - LIFT * (base === HERO ? 1 : 0); vx = vy = 0;

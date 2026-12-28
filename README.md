@@ -2,7 +2,7 @@
 
 Personal portfolio of Daaf Heijnekamp, creative developer and designer. The design lives in Figma
 ("Showcase Portfolio S3", section "V6 - Na eerste testronde"), which is the source of truth for
-layout, copy and spacing.
+the hero, the intro, the menu and the footer. About, ORANTIR, Work and the path were designed in code.
 
 Next.js 16 (App Router, TypeScript), Tailwind CSS v4 and Motion. Deployed on Vercel. The projects
 come from Supabase.
@@ -33,32 +33,26 @@ src/
   components/
     hero/                 The hero: wordmark and the six floating icons (positions in stickers.ts)
     intro/                The intro, see below
-    introduction/         The section after the hero: photo fan (with its reveal and hover, all in fanMotion.ts) and the introduction text
-    projects/             "Selected Projects": the grid, a hand-fitted tile (ProjectTile) and the standard tile for new projects (GenericTile)
-    services/             "How I can help": the dock of five blobs with the panel of the one picked, and the four steps that open while you scroll
-    statement/            The statement: the screen stays still while it types itself out, with pink dots on turning circles behind it (StatementParticles: the dots behave like Bencho's Particles) and a wave that blows them away
-    experience/           "Work experience": the timeline, whose line draws itself as you scroll (the copy is in data/experience.ts)
-    outside/              "Outside the browser": the bento of five tiles
+    about/                "Who I am": one big sentence, my story, and photos you can pull and that shoot back (all the feel in PULL, in PullPhoto.tsx)
+    orantir/              The way into ORANTIR's world: the D flies in, the dark page cracks and falls apart (shards.ts), and O/ unfolds to ORANTIR/. The moments are at the top of BreakThrough.tsx. Behind it OrantirWorld.tsx: what ORANTIR does, along one line that draws itself while you scroll (route.ts works out the stretches between the drawings, drawings.ts holds the drawings), and the hill with the fox that leads back to my own world
+    projects/             "Work": four projects, each a world in its own colour (Story.tsx) that wells up over the one before (Drip.tsx), with a story and one thing to touch: AdventDoors, NeedsList, AylaMemory and TileWall. Colours and texts are in Projects.tsx
+    path/                 "How I got here": five strings, one for everything I started and still do, that you can pluck (the texts are in Path.tsx, the feel of a string in FEEL, in PathString.tsx)
     contact/              "Let's build something" (data/contact.ts has the email and the two links) and the closing wordmark
     Footer.tsx            The footer on every page: pages, the projects (from Supabase), elsewhere, colophon
-    tools/                "What I build with": the tools as loose outlined blobs that the pointer pushes and a click throws out (data/tools.ts)
-    motion/               Reveal (lifts content in when it scrolls into view), Pop (tiles that drop in), RiseWords, DrawLine, Magnetic, LiveDot, and ParallaxGrid (the columns of the project grid drift while you scroll)
+    motion/               Reveal (lifts content in when it scrolls into view), RiseWords, DrawLine, Magnetic and LiveDot
     GlassCursor.tsx       Liquid glass cursor, on every page: big lens on the hero, mini ball elsewhere, grows to fit buttons, links and icons
     Nav.tsx               Fixed menu: out of sight while the hero is on screen, fades in once it has scrolled behind the bar (always visible on pages without a hero)
     BlobButton.tsx        Blob-shaped button
     SoundToggle.tsx       Sound on/off
-  data/                   types.ts: the shape of a project; getProjects.ts: reads them from Supabase; layout.ts: where a tile sits, from its number in the list; services.ts: the copy of "How I can help"; experience.ts and tools.ts: the timeline and the tool wall
+  data/                   types.ts: the shape of a project; getProjects.ts: reads them from Supabase
   lib/
     glass/                WebGL lens (lens.ts), the painter that redraws what lies under it (scene.ts) and the magnet/snap logic (magnet.ts)
     sound/                Web Audio engine, the sound designs (no audio files; one-shot sounds, and a continuous "swirl" layer that follows how fast something moves) and the vibration that goes with them
-  fonts/                  Blur Bold
+  fonts/                  Blur Bold (mine), Manrope and Geist (ORANTIR)
 public/
   hero/                   Icons around the wordmark
   ui/                     Shared UI artwork
-  projects/<slug>/        Artwork of one tile: blob, logo, hover preview, badge, arrow
-  services/               The five blobs of the dock
-  tools/                  The eleven outlined blob shapes of the tool wall
-  outside/                Photo and icons of the bento
+  projects/               The oliebol behind the doors of the advent calendar
 ```
 
 ## The intro
@@ -72,6 +66,10 @@ wordmark, the icons pop in, the curtain opens and everything lands on the real h
 - `intro/measureIntro.ts` measures where the real hero elements are, so the animation lands on them exactly.
 - `intro/slingshot/` is the mini game (physics in `slingshotPhysics.ts`).
 - **All timings and physics live in `intro/introConfig.ts`**, with a comment per value. Start there to tweak.
+
+## The version before the redesign
+
+The portfolio as it was until December 2026 is kept as the git tag `portfolio-v1`.
 
 ## Design tokens
 

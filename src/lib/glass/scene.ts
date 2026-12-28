@@ -7,6 +7,8 @@
 // - images, with their rotation and scale, object-fit and rounded corners (the photo cards)
 // - background colours, with rounded corners and transparency (the menu bar is 92% dark and dims
 //   the photos behind it)
+// - the outlines of an svg marked data-glass-paths (the ORANTIR wordmark and drawings), filled or as a line;
+//   other svgs are skipped
 // Background images, borders and shadows are not painted: nothing on the page uses them yet.
 //
 // Things are painted in the order the browser stacks them, not in document order: the fixed menu
@@ -18,9 +20,9 @@
 export type Region = { left: number; top: number; right: number; bottom: number };
 
 // A piece of the page to paint: text, an image, or the background of a box.
-type Item = { kind: "text"; node: Text; element: Element } | { kind: "image"; element: HTMLImageElement } | { kind: "box"; element: Element };
+type Item = { kind: "path"; element: SVGPathElement } | { kind: "text"; node: Text; element: Element } | { kind: "image"; element: HTMLImageElement } | { kind: "box"; element: Element };
 
-const SKIPPED = "script, style, noscript, canvas, svg, .intro, [data-glass-ignore]";
+const SKIPPED = "script, style, noscript, canvas, svg:not([data-glass-paths]), defs, .intro, [data-glass-ignore]";
 
 let items: Item[] = [];
 let dirty = true;
@@ -44,6 +46,8 @@ function collect() {
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (node.nodeType === Node.TEXT_NODE) {
       items.push({ kind: "text", node: node as Text, element: node.parentElement as Element });
+    } else if (node instanceof SVGElement) {
+      if (node instanceof SVGPathElement) items.push({ kind: "path", element: node });
     } else if (node instanceof HTMLImageElement) {
       items.push({ kind: "image", element: node });
     } else if (hasBackground(node as Element)) {
@@ -170,6 +174,7 @@ function paintImage(ctx: CanvasRenderingContext2D, image: HTMLImageElement, regi
 
   ctx.save();
   ctx.globalAlpha = alpha;
+  if (style.filter !== "none") ctx.filter = style.filter; // the inverted button in ORANTIR's menu
   ctx.translate(rect.left + rect.width / 2, rect.top + rect.height / 2);
   ctx.transform(a, b, c, d, 0, 0);
   ctx.beginPath();
@@ -184,6 +189,44 @@ function paintImage(ctx: CanvasRenderingContext2D, image: HTMLImageElement, regi
     ctx.drawImage(image, -width / 2 + (width - nw * scale) * px, -height / 2 + (height - nh * scale) * py, nw * scale, nh * scale);
   } else {
     ctx.drawImage(image, -width / 2, -height / 2, width, height);
+  }
+  ctx.restore();
+}
+
+// An outline never changes shape while the lens moves, so what it costs to read is kept.
+const outlines = new WeakMap<SVGPathElement, { d: string; path: Path2D; length: number }>();
+function outlineOf(element: SVGPathElement) {
+  const d = element.getAttribute("d") ?? "";
+  let outline = outlines.get(element);
+  if (outline?.d !== d) outlines.set(element, (outline = { d, path: new Path2D(d), length: d ? element.getTotalLength() : 0 }));
+  return outline;
+}
+
+// One outline of an svg, where the browser has put it: filled, or a line that is drawn as far as its dashes say.
+function paintPath(ctx: CanvasRenderingContext2D, element: SVGPathElement, memo: Map<Element, number>) {
+  const matrix = element.getScreenCTM();
+  const alpha = alphaOf(element, memo);
+  if (!matrix || alpha === 0) return;
+  const { path, length } = outlineOf(element);
+  const style = getComputedStyle(element);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  if (element.parentElement && getComputedStyle(element.parentElement).mixBlendMode === "multiply") ctx.globalCompositeOperation = "multiply";
+  ctx.transform(matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f);
+  if (style.fill !== "none") {
+    ctx.fillStyle = style.fill;
+    ctx.fill(path);
+  }
+  if (style.stroke !== "none") {
+    // With a pathLength, dashes count in that length instead of in pixels.
+    const unit = length / (element.pathLength.baseVal || length || 1);
+    ctx.strokeStyle = style.stroke;
+    ctx.lineWidth = parseFloat(style.strokeWidth);
+    ctx.lineCap = style.strokeLinecap as CanvasLineCap;
+    ctx.lineJoin = style.strokeLinejoin as CanvasLineJoin;
+    if (style.strokeDasharray !== "none") ctx.setLineDash(style.strokeDasharray.split(",").map((dash) => parseFloat(dash) * unit));
+    ctx.lineDashOffset = parseFloat(style.strokeDashoffset) * unit;
+    ctx.stroke(path);
   }
   ctx.restore();
 }
@@ -247,6 +290,7 @@ export function paintScene(ctx: CanvasRenderingContext2D, region: Region) {
 
   for (const { item } of nearby) {
     if (item.kind === "image") paintImage(ctx, item.element, region, memo);
+    else if (item.kind === "path") paintPath(ctx, item.element, memo);
     else if (item.kind === "box") paintBox(ctx, item.element, region, memo);
     else paintText(ctx, item.node, region, memo, boxes, range);
   }

@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "portfolio", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 4000 },
+    { "name": "portfolio-productie", "runtimeExecutable": "npx", "runtimeArgs": ["next", "start", "-p", "4001"], "port": 4001 }
+  ]
+}

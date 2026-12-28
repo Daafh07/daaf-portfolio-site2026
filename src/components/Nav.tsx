@@ -9,8 +9,9 @@ import { INTRO } from "@/components/intro/introConfig";
 
 // The links start with "/" so they also work from a page other than the homepage.
 const LINKS = [
+  { href: "/#about", label: "About" },
+  { href: "/#orantir", label: "ORANTIR" },
   { href: "/#work", label: "Work" },
-  { href: "/#services", label: "Services" },
   { href: "/#experience", label: "Experience" },
 ];
 
@@ -81,7 +82,7 @@ export function Nav() {
   }, []);
 
   return (
-    <header ref={ref} className="site-nav fixed inset-x-0 top-0 z-40 bg-bg/92">
+    <header ref={ref} className="site-nav fixed inset-x-0 top-0 z-40">
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-[1032px] items-center justify-between px-6 md:h-[72px]">
         <Link href="/#top" onClick={(event) => replayIntro(event, router.push)} className="font-blur text-2xl leading-none text-fg">
           Daaf
@@ -90,12 +91,12 @@ export function Nav() {
           <ul className="hidden items-center gap-[30px] md:flex">
             {LINKS.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   className="text-sm font-bold text-sub transition-colors duration-150 hover:text-fg"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

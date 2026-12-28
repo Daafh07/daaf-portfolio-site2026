@@ -44,6 +44,8 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 // Five notes that sound right in any order, so a row of things can each have its own pitch.
 const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880];
 const pentatonic = (level: number) => PENTATONIC[Math.round(Math.min(1, Math.max(0, level)) * 4)];
+// The five strings of the path: together they are one chord.
+const CHORD = [130.81, 196, 261.63, 329.63, 392];
 
 export const SOUNDS = {
   // A short rising chord: one soft note per letter, then a brighter flight accent.
@@ -175,76 +177,8 @@ export const SOUNDS = {
     },
   },
 
-  // ── How I can help ──────────────────────────────────────────
-  // The pointer arrives on a blob in the dock: a small bubble, each blob its own note.
-  dockHover: {
-    gap: 0.05,
-    play: (v, level) => {
-      const note = pentatonic(level);
-      v.tone({ from: note * 1.3, to: note, duration: 0.11, peak: 0.02, attack: 0.006 });
-      v.tone({ wave: "triangle", from: note * 0.5, duration: 0.08, peak: 0.006, cutoff: 1500 });
-    },
-  },
-  // A blob is picked: two notes up, with a tick on top. Put away again: one note down.
-  dockPick: {
-    gap: 0.1,
-    play: (v, level) => {
-      const note = pentatonic(level);
-      v.tone({ from: note, to: note * 1.01, duration: 0.15, peak: 0.038, attack: 0.004 });
-      v.tone({ from: note * 1.5, delay: 0.07, duration: 0.2, peak: 0.028, attack: 0.004 });
-      v.noise({ freq: 2400, q: 1, duration: 0.015, peak: 0.01 });
-    },
-  },
-  dockPut: {
-    gap: 0.1,
-    play: (v, level) => {
-      const note = pentatonic(level);
-      v.tone({ from: note * 1.2, to: note * 0.7, duration: 0.13, peak: 0.028, attack: 0.004 });
-    },
-  },
-  // The next step opens while you scroll: a note that climbs a little with every step, and some air.
-  stepOpen: {
-    gap: 0.25,
-    play: (v, level) => {
-      const note = lerp(300, 520, level);
-      v.tone({ from: note * 0.8, to: note, duration: 0.18, peak: 0.03, attack: 0.012 });
-      v.tone({ wave: "triangle", from: note * 1.5, delay: 0.05, duration: 0.14, peak: 0.012, cutoff: 2200 });
-      v.noise({ filter: "lowpass", freq: 1400, duration: 0.22, peak: 0.012, attack: 0.05 });
-    },
-  },
-
-  // ── The statement ───────────────────────────────────────────
-  // A letter is typed: a small dry key click, a little different every time. Soft, as there are many.
-  typeKey: {
-    gap: 0.03,
-    play: (v, level) => {
-      v.noise({ freq: lerp(2200, 3400, level), q: 1.4, duration: 0.014, peak: 0.016, attack: 0.001 });
-      v.tone({ wave: "triangle", from: lerp(900, 1300, level), to: lerp(540, 780, level), duration: 0.03, peak: 0.008, cutoff: 2400 });
-    },
-  },
-  // The sentence is complete and the wave runs out: a deep swell, a rush of air, and the dots landing.
-  statementWave: {
-    gap: 1,
-    play: (v) => {
-      v.tone({ from: 150, to: 38, duration: 0.9, peak: 0.06, attack: 0.01 });
-      v.noise({ filter: "lowpass", freq: 700, duration: 1.1, peak: 0.035, attack: 0.08 });
-      v.noise({ freq: 2400, q: 0.7, duration: 0.6, peak: 0.015, attack: 0.05, delay: 0.05 });
-      [0.25, 0.4, 0.58].forEach((delay, i) => v.tone({ from: 1568 - i * 120, to: 1318 - i * 100, delay, duration: 0.08, peak: 0.008 }));
-    },
-  },
-  // Dots (or blobs) are thrown out by a click: a whoosh with a thump under it.
-  scatter: {
-    gap: 0.25,
-    play: (v, level) => {
-      const power = lerp(0.6, 1, level);
-      v.noise({ freq: 1800, q: 0.8, duration: 0.35, peak: 0.03 * power, attack: 0.01 });
-      v.tone({ from: 300, to: 120, duration: 0.22, peak: 0.035 * power });
-      v.noise({ filter: "lowpass", freq: 500, duration: 0.1, peak: 0.02 * power });
-    },
-  },
-
-  // ── Work experience ─────────────────────────────────────────
-  // The line reaches the next row: a soft pluck, a note higher for every row, and a tick.
+  // ── ORANTIR's line, and InternetNeeds ───────────────────────
+  // The line reaches the next stop, or a need goes up: a soft pluck, each time a note higher, and a tick.
   timelineStep: {
     gap: 0.2,
     play: (v, level) => {
@@ -255,8 +189,23 @@ export const SOUNDS = {
     },
   },
 
-  // ── What I build with ───────────────────────────────────────
-  // The pointer sets a blob moving: a short, wooden knock, each blob its own pitch.
+  // ── How I got here ──────────────────────────────────────────
+  // A string of the path: a guitar-like pluck that rings on, the oldest string the lowest.
+  pluck: {
+    gap: 0.06,
+    haptic: () => 8,
+    play: (v, level) => {
+      const note = CHORD[Math.round(level * 4)];
+      const ring = lerp(1.6, 1, level);
+      v.tone({ wave: "triangle", from: note * 1.006, to: note, duration: ring, peak: 0.05, attack: 0.002, cutoff: 1500 });
+      v.tone({ from: note * 2, duration: ring * 0.55, peak: 0.016, attack: 0.002 });
+      v.tone({ from: note * 3, duration: ring * 0.25, peak: 0.007, attack: 0.002 });
+      v.noise({ freq: 2400, q: 1.2, duration: 0.012, peak: 0.012 });
+    },
+  },
+
+  // ── The closing wordmark ────────────────────────────────────
+  // The pointer sets a letter moving: a short, wooden knock, each letter its own pitch.
   toolNudge: {
     gap: 0.06,
     play: (v, level) => {
@@ -264,19 +213,17 @@ export const SOUNDS = {
       v.noise({ filter: "lowpass", freq: 900, duration: 0.02, peak: 0.006 });
     },
   },
-  // Two blobs meet: a click, louder the harder they hit.
-  toolClack: {
-    gap: 0.045,
-    play: (v, level) => {
-      v.tone({ wave: "triangle", from: lerp(420, 760, level), to: lerp(420, 760, level) * 0.6, duration: 0.05, peak: lerp(0.008, 0.022, level), cutoff: 2400 });
-      v.noise({ freq: 2600, q: 2, duration: 0.012, peak: 0.008 });
-    },
-  },
-  // The blobs have found their places again after being thrown: a soft chord.
-  toolGather: {
-    gap: 1,
+
+  // ── The break to ORANTIR ────────────────────────────────────
+  // The dark page falls apart: a crack, a low boom, and splinters that tinkle down after it.
+  shatter: {
+    gap: 0.8,
+    haptic: () => [40, 30, 16, 40, 10],
     play: (v) => {
-      [392, 493.88, 587.33].forEach((note, i) => v.tone({ from: note, delay: i * 0.05, duration: 0.35, peak: 0.012, attack: 0.03 }));
+      v.noise({ freq: 3200, q: 0.6, duration: 0.09, peak: 0.055, attack: 0.001 });
+      v.tone({ from: 140, to: 40, duration: 0.7, peak: 0.07, attack: 0.006 });
+      v.noise({ freq: 5200, q: 0.8, duration: 0.6, peak: 0.018, attack: 0.02, delay: 0.04 });
+      [2637, 3520, 2960, 3951, 3136, 2349].forEach((note, i) => v.tone({ from: note, to: note * 0.97, delay: 0.09 + i * 0.075, duration: 0.12, peak: 0.011 - i * 0.0012, attack: 0.001 }));
     },
   },
 } satisfies Record<string, SoundSpec>;

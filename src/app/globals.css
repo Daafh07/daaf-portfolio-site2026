@@ -70,7 +70,7 @@ html {
    shows it too (:focus-visible: keyboard only, a mouse click does not count), so keyboard users
    never land on something invisible. */
 .site-nav {
-  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out, background-color 0.3s ease-out;
 }
 
 html:has(#top) .site-nav:not([data-past-hero]):not(:has(:focus-visible)) {
@@ -89,66 +89,153 @@ html:has(#top) .site-nav:not([data-past-hero]):not(:has(:focus-visible)) {
   }
 }
 
-/* The statement types itself out: each letter shows once --typed (set from the scroll position)
-   has passed its number --i, fading in over a quarter of a letter. The cursor is a pink bar on the
-   right edge of the letter that is being typed; it takes no room. */
-
-.typed-letter {
-  opacity: clamp(0, calc((var(--typed) - var(--i)) * 4), 1);
-}
-.typed-letter[data-cursor] {
-  box-shadow: 3px 0 0 -0.5px #f9007e;
-}
-@media (prefers-reduced-motion: reduce) {
-  .typed-letter {
-    opacity: 1;
-  }
+/* The break to ORANTIR (components/orantir). BreakThrough.tsx sets --crack and --break (0 to 1) from the
+   scroll position; everything here follows from those two numbers. */
+.break-cracks {
+  clip-path: circle(calc(var(--crack) * 75%) at 50% 50%);
 }
 
-/* When the sentence is complete (data-done), three pink rings run out from the middle, one after
-   the other, and fade as they go, with the dots blown ahead of them (see StatementParticles).
-   Taking data-done away (scrolling back) puts them away again. */
-.statement-wave {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 140vmax;
-  height: 140vmax;
-  margin: -70vmax 0 0 -70vmax;
-  border: 2px solid #f9007e;
-  border-radius: 9999px;
-  box-shadow:
-    0 0 70px #f9007e55,
-    inset 0 0 70px #f9007e33;
+/* A shard waits its turn (--wait), then flies outward and falls, faster and faster. */
+.break-shard {
+  --t: clamp(0, (var(--break) - var(--wait)) / (1 - var(--wait)), 1);
+  transform: perspective(1200px)
+    translate3d(
+      calc(var(--dx) * var(--speed) * var(--t) * 75vw),
+      calc((var(--dy) * var(--speed) * var(--t) * 55 + var(--t) * var(--t) * 190) * 1svh),
+      calc(var(--t) * var(--speed) * 260px)
+    )
+    rotateX(calc(var(--tilt-x) * var(--t) * 1deg)) rotateY(calc(var(--tilt-y) * var(--t) * 1deg))
+    rotateZ(calc(var(--spin) * var(--t) * 1deg));
+  opacity: calc((1 - var(--t)) * 12); /* gone once it has fallen all the way */
+}
+
+/* The whole page until it breaks, the shards after that. */
+[data-stage]:not([data-broken]) .break-shard,
+[data-stage][data-broken] .break-whole {
+  visibility: hidden;
+}
+
+/* The wordmark: O/ in the middle, which unfolds to ORANTIR/ once the stage is open. Same movement
+   and timing as on orantir.com. */
+.orantir-logo,
+.orantir-logo .logo-all,
+.orantir-logo .logo-slash,
+.orantir-logo .logo-curtain,
+.orantir-logo .logo-letters {
+  transition:
+    transform 0.56s cubic-bezier(0.22, 0.9, 0.24, 1),
+    opacity 0.56s cubic-bezier(0.22, 0.9, 0.24, 1);
+}
+/* Folded, it sits bigger in the middle of the hole, where the D has just dropped in. */
+[data-stage]:not([data-open]) .orantir-logo {
+  transform: translateY(16svh) scale(1.7);
+}
+[data-stage]:not([data-open]) .orantir-logo .logo-all {
+  transform: translateX(calc(var(--shift) * 0.5));
+}
+[data-stage]:not([data-open]) .orantir-logo :is(.logo-slash, .logo-curtain) {
+  transform: translateX(calc(var(--shift) * -1));
+}
+[data-stage]:not([data-open]) .orantir-logo .logo-letters {
+  transform: translateX(var(--shift));
   opacity: 0;
-  transform: scale(0);
 }
-[data-done] .statement-wave {
-  /* It grows quickly at first and settles, but fades slowly, so the ring stays in view while it travels. */
-  animation:
-    statement-wave-grow 2.8s cubic-bezier(0.22, 0.6, 0.3, 1) calc(0.4s + var(--wave) * 0.3s) both,
-    statement-wave-fade 2.8s cubic-bezier(0.35, 0.1, 0.8, 0.9) calc(0.4s + var(--wave) * 0.3s) both;
+
+.break-text {
+  transition:
+    opacity 0.5s ease-out 0.2s,
+    transform 0.7s cubic-bezier(0.22, 0.9, 0.24, 1) 0.2s;
 }
-@keyframes statement-wave-grow {
-  from {
-    transform: scale(0);
+[data-stage]:not([data-open]) .break-text {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* One line, drawn by hand (LineDrawing.tsx, OrantirWorld.tsx). --drawn is how far, from 0 to 1; without
+   scripts the line is simply there. The little extra keeps the round tip out of sight before it starts. */
+.line-drawing,
+.line-route .pen {
+  --drawn: 1;
+}
+.pen {
+  fill: none;
+  stroke: #1b1d18;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: calc((1 - var(--drawn)) * 1.02);
+}
+/* The same thickness on the screen everywhere: a drawing is a sheet of 160, shown 210 or 360 px wide. */
+.line-route .pen {
+  stroke-width: 2.8;
+}
+.line-drawing .pen {
+  stroke-width: 2.13;
+}
+/* The colour comes in while the line closes around it, and settles a little. */
+.line-drawing .patches {
+  mix-blend-mode: multiply;
+  opacity: clamp(0, (var(--drawn) - 0.4) * 2.2, 1);
+  transform: translateY(calc((1 - var(--drawn)) * 5px));
+}
+@media (min-width: 768px) {
+  .line-route .pen {
+    stroke-width: 3.4;
   }
-  to {
-    transform: scale(1);
+  .line-drawing .pen {
+    stroke-width: 1.5;
   }
 }
-@keyframes statement-wave-fade {
-  from {
-    opacity: 0.95;
-  }
-  to {
-    opacity: 0;
-  }
+
+/* The fox: the sleeping one makes way at once, then the sitting one is drawn. */
+.fox .pen {
+  stroke-width: 2.6;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1);
 }
+.fox .patches {
+  transition: opacity 0.5s ease-out 0.35s;
+}
+.fox .line-drawing {
+  transition: opacity 0.18s ease-out;
+}
+.fox[data-awake] .fox-asleep,
+.fox:not([data-awake]) .fox-awake {
+  --drawn: 0;
+  opacity: 0;
+}
+
+/* While ORANTIR's world is behind the menu, the menu wears its colours (BreakThrough.tsx sets this). */
+.site-nav {
+  background-color: color-mix(in oklab, var(--bg) 92%, transparent);
+}
+html[data-world="orantir"] .site-nav {
+  --bg: #e6e1d6;
+  --fg: #121411;
+  --sub: #2e322b;
+}
+html[data-world="orantir"] .site-nav a img {
+  filter: invert(1);
+}
+
+/* The same for a project: while its world is behind the menu, the menu is that colour (Story.tsx). */
+html[data-ink] .site-nav {
+  --bg: var(--ink);
+  --sub: #fafafa;
+}
+
+/* Less motion: no break at all, just ORANTIR. */
 @media (prefers-reduced-motion: reduce) {
-  .statement-wave {
+  .break-track {
+    height: auto !important;
+  }
+  .break-pane {
     display: none;
   }
+  [data-stage] .orantir-logo,
+  [data-stage] .orantir-logo *,
+  [data-stage] .break-text {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
-
-
