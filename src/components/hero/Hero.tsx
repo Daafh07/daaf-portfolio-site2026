@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ScrollHint } from "./ScrollHint";
+import { Shore } from "./Shore";
 import { STICKERS, WORDMARK } from "./stickers";
 
 const NAME = "Daaf";
@@ -10,6 +11,7 @@ const pct = (value: number, total: number) => `${(value / total) * 100}%`;
 export function Hero() {
   return (
     <section id="top" className="relative flex min-h-[75svh] items-center justify-center overflow-hidden px-6 md:min-h-svh">
+      <Shore />
       <div
         data-hero-wordmark
         className="relative aspect-[531.375/241.236] w-full max-w-[max(531px,35.15vw)] [container-type:inline-size]"

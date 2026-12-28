@@ -3,12 +3,13 @@
 import { useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { sound } from "@/lib/sound/engine";
+import { ORANTIR } from "@/data/links";
 import { DRAWINGS, type Drawing } from "./drawings";
 import { LineDrawing, WashFilter } from "./LineDrawing";
 import { across, along, through, type Point } from "./route";
 
-// What ORANTIR does, told along one line. Every drawing of ORANTIR is a single line; here they are strung
-// together into one that draws itself while you scroll, and ends on the dark hill my own world starts with.
+// Why I started ORANTIR, told along one line. Every drawing of ORANTIR is a single line; here they are strung
+// together into one that draws itself while you scroll, and ends on the hill my own coast starts with.
 //
 // The line is drawn as far as a pen that sits at this height of the screen (0 is the top, 1 the bottom).
 const PEN = 0.74;
@@ -17,15 +18,14 @@ const EDGE = 13; // px between the line and the side of a phone, where it runs p
 type Stop = { title: string; body: string; drawing: Drawing; link?: { label: string; href: string } };
 
 const STOPS: Stop[] = [
-  { title: "Websites", body: "Sites and shops that are quick, clear, and easy to change yourself.", drawing: DRAWINGS.website },
-  { title: "Custom software", body: "Dashboards, integrations and apps that work the way your business works.", drawing: DRAWINGS.code },
-  { title: "AI automation", body: "Invoices, emails and schedules that run themselves. Where a mistake could do harm, a person keeps an eye on it.", drawing: DRAWINGS.workflows },
-  { title: "Care", body: "Hosting, updates and security. Launch day is where the work really starts.", drawing: DRAWINGS.hosting },
+  { title: "It began as a hobby", body: "I was thirteen when I made my first website. More and more people asked me to make something for them, until it was no longer just a hobby.", drawing: DRAWINGS.website },
+  { title: "Small businesses fall in between", body: "Between an expensive agency and a freelancer who is gone after launch. I wanted to be the one who stays.", drawing: DRAWINGS.shop },
+  { title: "I wanted to do it my way", body: "To make my own choices and build something that is really mine. In 2026 that became ORANTIR.", drawing: DRAWINGS.compass },
   {
-    title: "Our own products",
-    body: "Ideas worth building, released as ORANTIR Editions. The first one is InternetNeeds, a community for what the internet is still missing.",
+    title: "Room for my own ideas",
+    body: "InternetNeeds began as a private project: a place to write down what the internet is still missing. Now it is the first product ORANTIR released.",
     drawing: DRAWINGS.launch,
-    link: { label: "About InternetNeeds", href: "https://orantir.com/en/editions/internetneeds" },
+    link: { label: "About InternetNeeds", href: `${ORANTIR}/editions/internetneeds` },
   },
 ];
 
@@ -166,7 +166,7 @@ export function OrantirWorld() {
   }, [pen, still]);
 
   return (
-    <section ref={section} aria-labelledby="orantir-work" className="relative overflow-x-clip bg-[#E6E1D6] text-[#121411]">
+    <section ref={section} aria-labelledby="orantir-story" className="relative overflow-x-clip bg-[#E6E1D6] text-[#121411]">
       <WashFilter />
       <svg aria-hidden data-glass-paths className="line-route pointer-events-none absolute inset-0 h-full w-full">
         {[...STOPS, null].map((_, i) => (
@@ -175,8 +175,8 @@ export function OrantirWorld() {
       </svg>
 
       <div className="mx-auto w-full max-w-[1080px] px-6 pt-10 md:pt-20">
-        <h2 ref={heading} id="orantir-work" className="max-w-[13em] font-[family-name:var(--font-manrope)] text-[clamp(34px,5.4vw,68px)] leading-[1.04] font-bold tracking-[-0.04em] text-balance">
-          One line, from first idea to long after launch.
+        <h2 ref={heading} id="orantir-story" className="max-w-[13em] font-[family-name:var(--font-manrope)] text-[clamp(34px,5.4vw,68px)] leading-[1.04] font-bold tracking-[-0.04em] text-balance">
+          One line, from a hobby to a company of my own.
         </h2>
 
         <ol className="mt-32 flex flex-col gap-28 md:mt-28 md:gap-36">
@@ -188,7 +188,7 @@ export function OrantirWorld() {
                 className={`w-[210px] md:w-[min(100%,360px)] ${i % 2 ? "self-end md:order-2 md:justify-self-end" : "self-start"}`}
               />
               <div>
-                <h3 className="font-[family-name:var(--font-manrope)] text-[clamp(28px,3.4vw,44px)] leading-[1.08] font-bold tracking-[-0.035em]">{title}</h3>
+                <h3 className="font-[family-name:var(--font-manrope)] text-[clamp(28px,3.4vw,44px)] leading-[1.08] font-bold tracking-[-0.035em] text-balance">{title}</h3>
                 <p className="mt-4 max-w-[27rem] font-[family-name:var(--font-geist)] text-[17px] leading-[1.55] text-[#2E322B] text-pretty md:text-[19px]">{body}</p>
                 {link && (
                   <a
@@ -207,7 +207,7 @@ export function OrantirWorld() {
       <div className="relative mt-44 md:mt-52">
         <Fox />
         <svg ref={hill} viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden data-glass-paths className="pointer-events-none relative block h-[150px] w-full md:h-[220px]">
-          <path d={HILL} fill="#080808" />
+          <path d={HILL} className="fill-bg" />
         </svg>
       </div>
     </section>

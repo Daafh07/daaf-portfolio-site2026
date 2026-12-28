@@ -21,7 +21,3 @@ export async function getProjects(): Promise<Project[]> {
   if (!data.length) throw new Error('No projects in Supabase: run supabase/projects.sql, and check that "published" is true.');
   return data.map(({ slug, name, data }) => ({ slug, name, ...data }) as Project);
 }
-
-export async function getProject(slug: string) {
-  return (await getProjects()).find((project) => project.slug === slug);
-}

@@ -343,8 +343,8 @@ export function Slingshot({ onGrab, onImpact }: SlingshotProps) {
   return (
     <>
       <svg aria-hidden className="absolute inset-0 h-full w-full overflow-visible">
-        <path ref={bandRef} className="fill-bg/8" />
-        <g ref={dustRef} className="stroke-bg" strokeLinecap="round">
+        <path ref={bandRef} className="fill-fg/15" />
+        <g ref={dustRef} className="stroke-fg" strokeLinecap="round">
           {Array.from({ length: MAX_SPECKS }, (_, i) => (
             <line key={i} opacity="0" />
           ))}
@@ -361,7 +361,7 @@ export function Slingshot({ onGrab, onImpact }: SlingshotProps) {
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
         onLostPointerCapture={onPointerCancel}
-        className="pointer-events-auto absolute top-0 left-0 flex cursor-grab touch-none items-center justify-center rounded-full font-blur leading-none text-bg select-none will-change-transform active:cursor-grabbing"
+        className="pointer-events-auto absolute top-0 left-0 flex cursor-grab touch-none items-center justify-center rounded-full font-blur leading-none text-fg select-none will-change-transform active:cursor-grabbing"
         style={{
           width: SLING.ballRadius * 2,
           height: SLING.ballRadius * 2,

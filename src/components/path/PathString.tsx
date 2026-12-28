@@ -24,7 +24,7 @@ const REST = HEIGHT / 2;
 
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 
-export function PathString({ ref, weight, level }: { ref: Ref<Pluck>; weight: number; level: number }) {
+export function PathString({ ref, weight, level, reach = 1, dotted }: { ref: Ref<Pluck>; weight: number; level: number; reach?: number; dotted?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const path = useRef<SVGPathElement>(null);
   const enter = useEnter(box);
@@ -137,8 +137,8 @@ export function PathString({ ref, weight, level }: { ref: Ref<Pluck>; weight: nu
     <div
       ref={box}
       aria-hidden
-      className="relative mt-1 w-screen cursor-grab touch-manipulation select-none active:cursor-grabbing"
-      style={{ height: HEIGHT }}
+      className="relative mt-1 cursor-grab touch-manipulation select-none active:cursor-grabbing"
+      style={{ height: HEIGHT, width: `${reach * 100}vw` }}
       onPointerMove={move}
       onPointerLeave={() => void (hand.current = null)}
       onPointerDown={(event) => {
@@ -157,8 +157,8 @@ export function PathString({ ref, weight, level }: { ref: Ref<Pluck>; weight: nu
         void sound.unlock().then(() => pluck((event.clientX - rect.left) / rect.width, 24));
       }}
     >
-      <svg data-glass-paths className="pointer-events-none absolute inset-0 h-full w-full overflow-visible text-fg">
-        <path ref={path} d={`M0 ${REST}H4000`} fill="none" stroke="currentColor" strokeWidth={weight} strokeLinecap="round" strokeLinejoin="round" />
+      <svg data-glass-paths className="pointer-events-none absolute inset-0 h-full w-full overflow-visible text-sea">
+        <path ref={path} d={`M0 ${REST}H4000`} fill="none" stroke="currentColor" strokeWidth={weight} strokeDasharray={dotted ? "0.1 18" : undefined} strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </div>
   );

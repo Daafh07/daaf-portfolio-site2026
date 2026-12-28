@@ -63,7 +63,7 @@ export function ClosingWordmark() {
       ref={ref}
       aria-hidden
       data-reveal
-      className="flex justify-center font-blur text-[43.2cqw] leading-[0.96] text-fg select-none md:text-[200px]"
+      className="flex justify-center font-blur text-[41cqw] leading-[0.96] text-fg select-none md:text-[min(33cqw,400px)]"
       onPointerMove={(event) => event.pointerType === "mouse" && !reduced && pointer.set(event.clientX)}
       onPointerLeave={() => pointer.set(-9999)}
     >

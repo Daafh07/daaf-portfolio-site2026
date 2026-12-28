@@ -1,24 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #080808;
-  --fg: #fafafa;
-  --sub: #cecece;
+  /* The coast, by day. */
+  --bg: #cfdde5;
+  --raised: #e8f1f5;
+  --fg: #0f1518;
+  --sub: #273238;
+  --muted: #49565d;
+  --sea: #305166;
+  --sun: #e9dfc8; /* the sand of ORANTIR */
+}
+
+/* Under water: the intro, the page that breaks, and the footer. Everything inside takes these colours. */
+.sea {
+  --bg: var(--sea);
+  --raised: #3f6379;
+  --fg: #e8f1f5;
+  --sub: #dae6ec;
+  --muted: #b8cbd6;
+  background-color: var(--sea);
+  color: var(--fg);
+}
+
+/* ORANTIR's heading letter. */
+@utility font-display {
+  font-family: var(--font-manrope), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-fg: var(--fg);
   --color-sub: var(--sub);
+  --color-raised: var(--raised);
+  --color-muted: var(--muted);
+  --color-sea: var(--sea);
   --font-blur: var(--font-blur), sans-serif;
-  --font-body: "Poppins", sans-serif;
 }
 
 html,
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-geist), sans-serif;
 }
 
 html {
@@ -187,6 +212,60 @@ html:has(#top) .site-nav:not([data-past-hero]):not(:has(:focus-visible)) {
   }
 }
 
+/* A drawing that draws itself once (DrawnOnce.tsx). */
+.drawn-once .pen {
+  transition: stroke-dashoffset 1.3s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+.drawn-once .patches {
+  transition: opacity 0.6s ease-out 0.6s, transform 0.6s ease-out 0.6s;
+}
+.drawn-once:not([data-drawn]) .line-drawing {
+  --drawn: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawn-once :is(.pen, .patches) {
+    transition: none;
+  }
+}
+
+/* The line under the last words of what I believe in (Vision.tsx). */
+.vision .pen {
+  --drawn: 0;
+  stroke: var(--sun);
+  stroke-width: 3;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+.vision[data-read] .pen {
+  --drawn: 1;
+}
+
+/* The coast in the hero (Shore.tsx). The line draws itself once the intro is over. */
+.shore {
+  --sun-x: 0.78;
+  --sun-y: 0.5;
+}
+.shore-sun {
+  width: clamp(130px, 16vw, 250px);
+  left: calc(8% + var(--sun-x) * 84%);
+  bottom: calc(max(120px, 12vw) + var(--sun-y) * 42%);
+  translate: -50% 0;
+  fill: var(--sun);
+}
+.shore .pen {
+  stroke: var(--fg);
+  stroke-width: 3;
+  --drawn: 0;
+  transition: stroke-dashoffset 2.6s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+.shore[data-drawn] .pen {
+  --drawn: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shore .pen {
+    transition: none;
+  }
+}
+
 /* The fox: the sleeping one makes way at once, then the sitting one is drawn. */
 .fox .pen {
   stroke-width: 2.6;
@@ -210,17 +289,15 @@ html:has(#top) .site-nav:not([data-past-hero]):not(:has(:focus-visible)) {
 }
 html[data-world="orantir"] .site-nav {
   --bg: #e6e1d6;
+  --raised: #eeeae0;
   --fg: #121411;
   --sub: #2e322b;
 }
-html[data-world="orantir"] .site-nav a img {
-  filter: invert(1);
-}
-
-/* The same for a project: while its world is behind the menu, the menu is that colour (Story.tsx). */
-html[data-ink] .site-nav {
-  --bg: var(--ink);
-  --sub: #fafafa;
+html[data-world="sea"] .site-nav {
+  --bg: var(--sea);
+  --raised: #3f6379;
+  --fg: #e8f1f5;
+  --sub: #dae6ec;
 }
 
 /* Less motion: no break at all, just ORANTIR. */

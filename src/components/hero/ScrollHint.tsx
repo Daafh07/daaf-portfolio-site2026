@@ -49,7 +49,7 @@ export function ScrollHint() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 4 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute inset-x-0 bottom-8 flex flex-col items-center gap-1.5 text-[13px] font-medium text-sub/60 md:bottom-10"
+          className="pointer-events-none absolute inset-x-0 bottom-8 flex flex-col items-center gap-1.5 text-[13px] font-normal text-sub md:bottom-10"
         >
           <span>Scroll</span>
           <motion.svg

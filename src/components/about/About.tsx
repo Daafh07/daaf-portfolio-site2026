@@ -7,7 +7,7 @@ export function About() {
   return (
     <section id="about" className="overflow-x-clip px-6 pt-16 pb-28 md:pt-28 md:pb-44">
       <div className="mx-auto grid max-w-[1180px] grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-12 md:gap-x-8 md:gap-y-16">
-        <h2 className="col-span-2 font-blur text-[clamp(40px,6.3vw,88px)] leading-[1.02] text-fg md:col-span-8">
+        <h2 className="col-span-2 font-display text-[clamp(40px,6.3vw,88px)] leading-[1.02] text-fg md:col-span-8">
           <RiseWords text={"I’ve been building websites since I\u00a0was thirteen."} />
         </h2>
 
@@ -20,7 +20,7 @@ export function About() {
           className="col-span-2 mx-auto w-[78%] md:col-span-4 md:mt-10 md:w-full"
         />
 
-        <div className="col-span-2 max-w-[34rem] text-[17px] leading-[1.6] font-medium text-sub md:col-span-5 md:col-start-5 md:row-start-2 md:-mt-10 md:text-[19px]">
+        <div className="col-span-2 max-w-[34rem] text-[17px] leading-[1.6] font-normal text-sub md:col-span-5 md:col-start-5 md:row-start-2 md:-mt-10 md:text-[19px]">
           <p>
             Hi, I’m Daaf. What started as a hobby grew into software, integrations and AI automation. These days I
             study ICT, work as a developer, and run my own company, ORANTIR.

@@ -80,7 +80,7 @@ type IntroLettersProps = {
   className: string;
 };
 
-// The intro renders this twice: black letters on the white curtain, white letters underneath.
+// The intro renders this twice: light letters on the sea curtain, dark letters on the coast underneath.
 // Both copies move identically, so as the curtain clips away the word seems to change colour.
 export function IntroLetters({ geometry, phase, impact, className }: IntroLettersProps) {
   return geometry.letters.map((letter) => (

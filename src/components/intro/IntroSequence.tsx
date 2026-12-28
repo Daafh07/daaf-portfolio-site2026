@@ -167,16 +167,16 @@ export function IntroSequence() {
   return (
     // Hidden by CSS unless <html data-intro="playing">, so it is in the server HTML without flashing.
     <div className={`intro pointer-events-none fixed inset-0 z-50 ${replayed ? "intro-replay" : ""}`}>
-      {/* White letters on the dark page, revealed as the curtain clips away. */}
+      {/* Dark letters on the coast, revealed as the curtain clips away. */}
       {geometry && (
         <div aria-hidden className="absolute inset-0">
           <IntroLetters geometry={geometry} phase={letterPhase[phase]} impact={impact} className="text-fg" />
         </div>
       )}
 
-      {/* The white curtain with the black letters (frames 19 and 18). */}
+      {/* The curtain: deep sea, with light letters (frames 19 and 18). */}
       <motion.div
-        className="absolute inset-0 bg-fg"
+        className="sea absolute inset-0"
         initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
         animate={{ clipPath: curtainOpen ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 0% 0%)" }}
         transition={INTRO.curtain}
@@ -193,18 +193,18 @@ export function IntroSequence() {
             animate={grabbed ? { opacity: 0, y: 0 } : { opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: "easeOut", delay: grabbed ? 0 : INTRO.slingshot.hint.delay }}
           >
-            <p className="text-base font-medium text-bg/80">{INTRO.slingshot.hint.text}</p>
-            <p className="text-xs text-bg/45 [@media(pointer:coarse)]:hidden">{INTRO.slingshot.hint.keys}</p>
+            <p className="text-base font-normal text-fg">{INTRO.slingshot.hint.text}</p>
+            <p className="text-xs text-muted [@media(pointer:coarse)]:hidden">{INTRO.slingshot.hint.keys}</p>
           </motion.div>
         )}
         {geometry && (
           <div aria-hidden className="absolute inset-0">
-            <IntroLetters geometry={geometry} phase={letterPhase[phase]} impact={impact} className="text-bg" />
+            <IntroLetters geometry={geometry} phase={letterPhase[phase]} impact={impact} className="text-fg" />
           </div>
         )}
       </motion.div>
 
-      <SoundToggle dark={curtainOpen} className="pointer-events-auto absolute right-4 bottom-4 z-10" />
+      <SoundToggle className={`${curtainOpen ? "text-fg" : "text-[#e8f1f5]"} pointer-events-auto absolute right-4 bottom-4 z-10`} />
 
       {/* Icons sit above the curtain, so they stay visible while it opens. */}
       {geometry && (

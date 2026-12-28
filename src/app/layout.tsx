@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import "@fontsource/poppins/400.css";
-import "@fontsource/poppins/500.css";
-import "@fontsource/poppins/700.css";
 import "./globals.css";
 import { GlassCursor } from "@/components/GlassCursor";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { introGateScript } from "@/components/intro/introGate";
 
-// The two letters of ORANTIR, only used in its own section.
-const manrope = localFont({ src: "../fonts/Manrope-Variable-latin.woff2", variable: "--font-manrope", weight: "200 800", display: "swap", preload: false });
-const geist = localFont({ src: "../fonts/Geist-Variable-latin.woff2", variable: "--font-geist", weight: "100 900", display: "swap", preload: false });
+// The letters of ORANTIR: Manrope for headings, Geist for the rest. Blur is only for the name.
+const manrope = localFont({ src: "../fonts/Manrope-Variable-latin.woff2", variable: "--font-manrope", weight: "200 800", display: "swap" });
+const geist = localFont({ src: "../fonts/Geist-Variable-latin.woff2", variable: "--font-geist", weight: "100 900", display: "swap" });
 
 const blur = localFont({
   src: "../fonts/Blur-Bold.ttf",
@@ -22,7 +19,7 @@ const blur = localFont({
 
 export const metadata: Metadata = {
   title: "Daaf Heijnekamp",
-  description: "Creative developer and designer.",
+  description: "I build websites, software and automation, and I founded ORANTIR.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

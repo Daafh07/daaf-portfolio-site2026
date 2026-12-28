@@ -23,9 +23,9 @@ export function AylaMemory() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-[430px] flex-col rounded-[28px] bg-[#edf3ee] p-5 text-[#16291f] md:min-h-[480px] md:p-8">
-        <p className="font-blur text-[24px] leading-none md:text-[30px]">Ayla</p>
-        <p aria-live="polite" className="mt-4 min-h-[3em] max-w-[24rem] text-[18px] leading-[1.45] font-bold text-pretty md:text-[21px]">
+      <div className="flex min-h-[430px] max-w-[560px] flex-col rounded-[28px] bg-[#f7f4ec] p-5 text-[#16291f] md:min-h-[480px] md:p-8">
+        <p className="font-display text-[24px] leading-none md:text-[30px]">Ayla</p>
+        <p aria-live="polite" className="mt-4 min-h-[3em] max-w-[24rem] text-[18px] leading-[1.45] font-medium text-pretty md:text-[21px]">
           {answer}
         </p>
         <ul className="mt-5 flex flex-col gap-2">
@@ -36,14 +36,14 @@ export function AylaMemory() {
                 layout
                 exit={{ opacity: 0, scale: 0.7 }}
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                className="flex min-h-14 items-center justify-between gap-3 rounded-[16px] bg-white py-1.5 pr-1.5 pl-4 text-[16px] leading-[1.3] font-medium md:pl-5 md:text-[17px]"
+                className="flex min-h-14 items-center justify-between gap-3 rounded-[16px] bg-[#e8ebdf] py-1.5 pr-1.5 pl-4 text-[16px] leading-[1.3] font-normal md:pl-5 md:text-[17px]"
               >
                 {memory}
                 <button
                   type="button"
                   aria-label={`Forget: ${memory}`}
                   onClick={() => forget(memory)}
-                  className="h-11 shrink-0 cursor-pointer rounded-[12px] bg-[#cfe0d3] px-4 text-[15px] font-bold transition-transform duration-[120ms] ease-out outline-offset-2 focus-visible:outline-2 focus-visible:outline-[#16291f] active:scale-[0.96]"
+                  className="h-11 shrink-0 cursor-pointer rounded-[12px] bg-[#cfe0d3] px-4 text-[15px] font-medium transition-transform duration-[120ms] ease-out outline-offset-2 focus-visible:outline-2 focus-visible:outline-[#16291f] active:scale-[0.96]"
                 >
                   Forget
                 </button>
@@ -58,13 +58,13 @@ export function AylaMemory() {
               sound.play("stickerPop");
               setMemories(MEMORIES);
             }}
-            className="mt-auto h-11 w-fit cursor-pointer rounded-[12px] bg-[#2c5445] px-5 text-[15px] font-bold text-white transition-transform duration-[120ms] ease-out outline-offset-2 focus-visible:outline-2 focus-visible:outline-[#16291f] active:scale-[0.97]"
+            className="mt-auto h-11 w-fit cursor-pointer rounded-[12px] bg-[#2c5445] px-5 text-[15px] font-medium text-[#f7f4ec] transition-transform duration-[120ms] ease-out outline-offset-2 focus-visible:outline-2 focus-visible:outline-[#16291f] active:scale-[0.97]"
           >
             Tell her again
           </button>
         )}
       </div>
-      <p className="mt-5 text-[17px] leading-[1.6] font-bold">Let her forget something. This student is made up.</p>
+      <p className="mt-5 text-[17px] leading-[1.6] font-medium">Let her forget something. This student is made up.</p>
     </MotionConfig>
   );
 }

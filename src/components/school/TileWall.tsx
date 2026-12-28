@@ -53,7 +53,7 @@ export function TileWall() {
     <div>
       <div ref={wall} aria-hidden className="grid gap-[3px] rounded-[14px] bg-[#0a1436] p-[5px] md:gap-1 md:p-2" style={{ gridTemplateColumns: `repeat(${COLUMNS}, minmax(0, 1fr))` }}>
         {Array.from({ length: total }, (_, i) => (
-          <div key={i} ref={(tile) => void (tiles.current[i] = tile)} onClick={() => place(i)} className="aspect-square cursor-pointer rounded-[4px] bg-[#f2f5fb]">
+          <div key={i} ref={(tile) => void (tiles.current[i] = tile)} onClick={() => place(i)} className="aspect-square cursor-pointer rounded-[4px] bg-[#f7f4ec]">
             {placed.includes(i) && (
               <svg viewBox="0 0 40 40" data-glass-paths className="block h-full w-full" fill="none" stroke="#2344ad" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
                 <path d={CORNERS} />
@@ -67,11 +67,11 @@ export function TileWall() {
         <button
           type="button"
           onClick={placeOne}
-          className="h-12 cursor-pointer rounded-full bg-white px-6 text-[16px] font-bold text-[#13235c] transition-transform duration-[120ms] ease-out outline-offset-4 focus-visible:outline-2 focus-visible:outline-white active:scale-[0.97]"
+          className="h-12 cursor-pointer rounded-full bg-fg px-6 text-[16px] font-medium text-bg transition-transform duration-[120ms] ease-out outline-offset-4 focus-visible:outline-2 focus-visible:outline-fg active:scale-[0.97]"
         >
           {full ? "Start a new wall" : "Place a tile"}
         </button>
-        <p className="text-[17px] font-bold">{full ? "Everyone has been thanked." : "Or tap an empty one."}</p>
+        <p className="text-[17px] font-medium">{full ? "Everyone has been thanked." : "Or tap an empty one."}</p>
       </div>
     </div>
   );

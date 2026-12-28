@@ -5,7 +5,9 @@ import { IntroSequence } from "@/components/intro/IntroSequence";
 import { BreakThrough } from "@/components/orantir/BreakThrough";
 import { OrantirWorld } from "@/components/orantir/OrantirWorld";
 import { Path } from "@/components/path/Path";
-import { Projects } from "@/components/projects/Projects";
+import { School } from "@/components/school/School";
+import { Vision } from "@/components/vision/Vision";
+import { Work } from "@/components/work/Work";
 
 export default function Home() {
   return (
@@ -17,8 +19,10 @@ export default function Home() {
         <BreakThrough>
           <OrantirWorld />
         </BreakThrough>
-        <Projects />
+        <Work />
+        <Vision />
         <Path />
+        <School />
         <Contact />
       </main>
     </>

@@ -3,11 +3,12 @@
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { sound } from "@/lib/sound/engine";
+import { Drip } from "@/components/motion/Drip";
 import { OrantirLogo } from "./OrantirLogo";
 import { SHARDS, type Shard } from "./shards";
 
 // The way from my world into ORANTIR's. The screen stays still while you scroll: the D from the intro
-// comes flying in, hits the dark page, the page cracks and falls apart, and behind it lies ORANTIR.
+// comes flying in, hits the sea, the page cracks and falls apart, and behind it lies ORANTIR.
 //
 // `SCROLL` is how long that takes. The rest are moments on the way, from 0 (the section fills the screen)
 // to 1 (it lets go again).
@@ -17,18 +18,18 @@ const CRACKED = 0.42; // the cracks have reached the edges and the page lets go
 const FALLEN = 0.8; // the last shard is gone
 const OPEN = 0.66; // O/ unfolds to ORANTIR/
 
-// The menu takes ORANTIR's colours while its world is behind it, and mine again after that.
-const dressMenu = (inside: boolean) => {
-  if (inside) document.documentElement.dataset.world = "orantir";
+// The menu takes the colour of the sea, and ORANTIR's once its world is behind it. After that it is mine again.
+const dressMenu = (inside: boolean, open: boolean) => {
+  if (inside) document.documentElement.dataset.world = open || matchMedia("(prefers-reduced-motion: reduce)").matches ? "orantir" : "sea";
   else delete document.documentElement.dataset.world;
 };
 
 const between = (value: number, from: number, to: number) => Math.min(1, Math.max(0, (value - from) / (to - from)));
 
-// What is written on the dark page. Every shard carries its own copy, so the words break with it.
+// What is written on the page that breaks. Every shard carries its own copy, so the words break with it.
 function Page() {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-between bg-bg py-[17svh] text-center font-blur text-[clamp(38px,9.4vw,148px)] leading-none text-fg">
+    <div className="sea flex h-full w-full flex-col items-center justify-between py-[17svh] text-center font-display text-[clamp(38px,9.4vw,148px)] leading-none text-fg">
       <span>Time to break</span>
       <span>the internet.</span>
     </div>
@@ -88,7 +89,7 @@ export function BreakThrough({ children }: { children?: ReactNode }) {
     element.style.setProperty("--break", String(broken));
     element.toggleAttribute("data-broken", broken > 0);
     element.toggleAttribute("data-open", progress > OPEN);
-    dressMenu(underMenu.current && progress > OPEN);
+    dressMenu(underMenu.current, progress > OPEN);
     // The D comes from behind you: huge and see-through at first, then it hits, and drops into the hole.
     const away = 1 - fly;
     const gone = between(broken, 0, 0.35);
@@ -117,22 +118,25 @@ export function BreakThrough({ children }: { children?: ReactNode }) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         underMenu.current = entry.isIntersecting;
-        dressMenu(underMenu.current && scrollYProgress.get() > OPEN);
+        dressMenu(underMenu.current, scrollYProgress.get() > OPEN);
       },
       { rootMargin: "-36px 0px -95% 0px" },
     );
     observer.observe(element);
     return () => {
       observer.disconnect();
-      dressMenu(false);
+      dressMenu(false, false);
     };
   }, [scrollYProgress]);
 
   return (
     <div className="relative">
-      {/* Stops a little before the end: the last bit is the dark hill, and that is mine again. */}
+      {/* Stops a little before the end: the last bit is the hill of the coast, and that is mine again. */}
       <div ref={world} aria-hidden className="pointer-events-none absolute inset-x-0 top-0 bottom-[110px]" />
       <section ref={track} id="orantir" aria-label="ORANTIR" className="break-track relative" style={{ height: `${SCROLL + 100}svh` }}>
+        <div className="break-pane">
+          <Drip color="var(--sea)" index={0} />
+        </div>
         <div ref={stage} data-stage className="sticky top-0 h-svh overflow-hidden bg-[#E6E1D6] text-[#121411]" style={{ "--crack": 0, "--break": 0 } as CSSProperties}>
           <div className="flex h-full flex-col items-center justify-center px-6 text-center">
             <OrantirLogo className="w-[min(82vw,760px)]" />
@@ -145,7 +149,7 @@ export function BreakThrough({ children }: { children?: ReactNode }) {
                 and products of our own.
               </p>
               <a
-                href="https://orantir.com"
+                href="https://orantir.com/en"
                 className="mt-8 inline-flex h-12 items-center rounded-full bg-[#121411] px-6 font-[family-name:var(--font-geist)] text-[16px] font-medium text-[#F7F4EC] transition-transform duration-[120ms] ease-out active:scale-[0.97]"
               >
                 Visit orantir.com
@@ -153,7 +157,7 @@ export function BreakThrough({ children }: { children?: ReactNode }) {
             </div>
           </div>
 
-          {/* The dark page on top. Decoration for a screen reader: ORANTIR itself is what counts. */}
+          {/* The sea on top. Decoration for a screen reader: ORANTIR itself is what counts. */}
           <div aria-hidden className="break-pane pointer-events-none absolute inset-0">
             <div className="break-whole absolute inset-0">
               <Page />
@@ -170,7 +174,7 @@ export function BreakThrough({ children }: { children?: ReactNode }) {
                 <ShardPiece key={shard.outline} shard={shard} />
               ))}
             </div>
-            <span ref={letter} className="absolute top-1/2 left-1/2 font-blur text-[clamp(90px,15vw,220px)] leading-none text-fg opacity-0">
+            <span ref={letter} className="absolute top-1/2 left-1/2 font-blur text-[clamp(90px,15vw,220px)] leading-none text-[#e8f1f5] opacity-0">
               D
             </span>
           </div>

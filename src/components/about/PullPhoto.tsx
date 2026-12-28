@@ -34,6 +34,7 @@ type PullPhotoProps = {
   className?: string;
 };
 
+/** A photo you can pull. It lies there in black and white, and has its colours for as long as you hold it. */
 export function PullPhoto({ src, alt, sizes, tilt, index, className = "" }: PullPhotoProps) {
   const ref = useRef<HTMLDivElement>(null);
   const enter = useEnter(ref);
@@ -62,7 +63,7 @@ export function PullPhoto({ src, alt, sizes, tilt, index, className = "" }: Pull
           dragTransition={PULL.spring}
           whileDrag={{ scale: 1.03, zIndex: 5 }}
           style={{ x, y, rotate }}
-          className="relative aspect-3/4 cursor-grab overflow-hidden rounded-[22px] select-none active:cursor-grabbing"
+          className="group relative aspect-3/4 cursor-grab overflow-hidden rounded-[22px] select-none active:cursor-grabbing"
           onDragStart={() => {
             notch.current = 0;
             void sound.unlock().then(() => sound.play("grab"));
@@ -74,7 +75,7 @@ export function PullPhoto({ src, alt, sizes, tilt, index, className = "" }: Pull
           }}
           onDragEnd={() => sound.play("release", pulled())}
         >
-          <Image src={src} alt={alt} fill sizes={sizes} draggable={false} className="pointer-events-none object-cover" />
+          <Image src={src} alt={alt} fill sizes={sizes} draggable={false} className="pointer-events-none object-cover grayscale transition-[filter] duration-500 ease-out group-active:grayscale-0" />
         </motion.div>
       </motion.div>
     </MotionConfig>

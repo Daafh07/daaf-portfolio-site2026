@@ -2,7 +2,7 @@
 
 Personal portfolio of Daaf Heijnekamp, creative developer and designer. The design lives in Figma
 ("Showcase Portfolio S3", section "V6 - Na eerste testronde"), which is the source of truth for
-the hero, the intro, the menu and the footer. About, ORANTIR, Work and the path were designed in code.
+the hero, the intro, the menu and the footer. Everything else was designed in code.
 
 Next.js 16 (App Router, TypeScript), Tailwind CSS v4 and Motion. Deployed on Vercel. The projects
 come from Supabase.
@@ -29,22 +29,24 @@ npm run dev        # http://localhost:4000
 
 ```
 src/
-  app/                    Routes (home, /projects/[slug]), root layout (fonts, intro gate script), global CSS and tokens
+  app/                    The homepage, root layout (fonts, intro gate script), global CSS and tokens
   components/
     hero/                 The hero: wordmark and the six floating icons (positions in stickers.ts)
     intro/                The intro, see below
     about/                "Who I am": one big sentence, my story, and photos you can pull and that shoot back (all the feel in PULL, in PullPhoto.tsx)
-    orantir/              The way into ORANTIR's world: the D flies in, the dark page cracks and falls apart (shards.ts), and O/ unfolds to ORANTIR/. The moments are at the top of BreakThrough.tsx. Behind it OrantirWorld.tsx: what ORANTIR does, along one line that draws itself while you scroll (route.ts works out the stretches between the drawings, drawings.ts holds the drawings), and the hill with the fox that leads back to my own world
-    projects/             "Work": four projects, each a world in its own colour (Story.tsx) that wells up over the one before (Drip.tsx), with a story and one thing to touch: RotaCones, NeedsList, AylaMemory and TileWall. Colours and texts are in Projects.tsx; whether a project is from ORANTIR or school is in data/origins.ts
-    path/                 "How I got here": five strings, one for everything I started and still do, that you can pluck (the texts are in Path.tsx, the feel of a string in FEEL, in PathString.tsx)
+    orantir/              The way into ORANTIR's world: the D flies in, the sea cracks and falls apart (shards.ts), and O/ unfolds to ORANTIR/. The moments are at the top of BreakThrough.tsx. Behind it OrantirWorld.tsx: why I started ORANTIR, along one line that draws itself while you scroll (route.ts works out the stretches between the drawings, drawings.ts holds the drawings), and the hill with the fox that leads back to my own world
+    work/                 "Work": what I make at ORANTIR, as cards that lead to its page on orantir.com
+    vision/               What I believe in, in words that light up while you scroll
+    school/               "Made at school": four lines that open, with AylaMemory and TileWall to try
+    path/                 "How I got here": a string for everything I started, that you can pluck; it stops where something ended (the texts are in Path.tsx, the feel of a string in FEEL, in PathString.tsx)
     contact/              "Let's build something" (data/contact.ts has the email and the two links) and the closing wordmark
     Footer.tsx            The footer on every page: pages, the projects (from Supabase), elsewhere, colophon
-    motion/               Reveal (lifts content in when it scrolls into view), RiseWords, DrawLine, Magnetic and LiveDot
+    motion/               Reveal (lifts content in when it scrolls into view), RiseWords, Drip (the wave at the top of a section) and LiveDot
     GlassCursor.tsx       Liquid glass cursor, on every page: big lens on the hero, mini ball elsewhere, grows to fit buttons, links and icons
     Nav.tsx               Fixed menu: out of sight while the hero is on screen, fades in once it has scrolled behind the bar (always visible on pages without a hero)
-    BlobButton.tsx        Blob-shaped button
+    Button.tsx            A link as a pill, in the colours of the world it is in
     SoundToggle.tsx       Sound on/off
-  data/                   types.ts: the shape of a project; getProjects.ts: reads them from Supabase
+  data/                   types.ts: the shape of a project; getProjects.ts: reads them from Supabase; links.ts: where each one leads (orantir.com or the school section)
   lib/
     glass/                WebGL lens (lens.ts), the painter that redraws what lies under it (scene.ts) and the magnet/snap logic (magnet.ts)
     sound/                Web Audio engine, the sound designs (no audio files; one-shot sounds, and a continuous "swirl" layer that follows how fast something moves) and the vibration that goes with them
@@ -52,6 +54,7 @@ src/
 public/
   hero/                   Icons around the wordmark
   ui/                     Shared UI artwork
+  work/                   The pictures of ORANTIR's cases, copied from orantir.com
 ```
 
 ## The intro
@@ -72,8 +75,12 @@ The portfolio as it was until December 2026 is kept as the git tag `portfolio-v1
 
 ## Design tokens
 
-Background `#080808`, foreground `#fafafa`, secondary `#cecece`. Headings and wordmark in Blur Bold,
-body in Poppins 400/500/700.
+The style is that of ORANTIR, in the colours of the coast: background `#cfdde5`,
+foreground `#0f1518`, and `#305166` for the sea (class `sea`: the intro, the page that breaks, the vision and the footer).
+ORANTIR's own world stays sand. Headings in Manrope, body in Geist; Blur Bold is only for the name "Daaf".
+Every picture is a drawing in ORANTIR's hand (one line, soft patches of colour): `public/hero` around my name,
+`components/orantir/drawings.ts` for the rest, copied from ORANTIR's own set. Photos are black and
+white until you pull them. The coast in the hero is `components/hero/Shore.tsx`; its sun stands where it stands for the visitor.
 
 ## Notes
 
