@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { GlassCursor } from "@/components/GlassCursor";
@@ -20,6 +20,11 @@ const blur = localFont({
 export const metadata: Metadata = {
   title: "Daaf Heijnekamp",
   description: "I build websites, software and automation, and I founded ORANTIR.",
+};
+
+// This site has one look: the coast by day. It says so, or a browser in dark mode recolours it by itself.
+export const viewport: Viewport = {
+  colorScheme: "only light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

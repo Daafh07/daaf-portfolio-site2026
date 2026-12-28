@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: only light;
   /* The coast, by day. */
   --bg: #cfdde5;
   --raised: #e8f1f5;
