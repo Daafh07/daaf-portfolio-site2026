@@ -8,9 +8,13 @@ import { SOUNDS, type SoundName, type SoundSpec, type Voice } from "./sounds";
 // audio on every gesture (see the listeners at the bottom). Until the audio runs, `play()` stays
 // silent instead of queueing, otherwise everything would sound at once when it finally starts.
 //
+// On an iPhone only a tap counts: pulling the D or scrolling never starts it. So while a touch screen
+// is still waiting for that tap, status() says "waiting" and the sound button asks for it.
+//
 // The same sounds also drive the vibration on phones that support it (see `haptic` in sounds.ts).
 
 const STORAGE_KEY = "daaf-sound";
+const LEVEL = 2; // how loud everything is together; the limiter after it keeps a pile of sounds in check
 
 let context: AudioContext | null = null;
 let output: GainNode | null = null;
@@ -40,8 +44,15 @@ function getContext() {
       return null;
     }
     output = context.createGain();
-    output.gain.value = enabled ? 0.9 : 0;
-    output.connect(context.destination);
+    output.gain.value = enabled ? LEVEL : 0;
+    const limiter = context.createDynamicsCompressor();
+    limiter.threshold.value = -14;
+    limiter.knee.value = 6;
+    limiter.ratio.value = 8;
+    limiter.attack.value = 0.003;
+    limiter.release.value = 0.12;
+    output.connect(limiter).connect(context.destination);
+    context.addEventListener("statechange", notify);
   }
   // Not only "suspended": iOS Safari also uses "interrupted" (after a call, or switching apps).
   if (context.state !== "running" && canResume()) void context.resume().catch(() => {});
@@ -167,6 +178,19 @@ function stopSwirl() {
   swirlLayer = null;
 }
 
+export type SoundStatus = "on" | "off" | "waiting";
+
+const onTouch = () => typeof window !== "undefined" && matchMedia("(pointer: coarse)").matches;
+
+// An iPhone on silent also silences the sounds of a page, unless it says it plays media. That is only fair
+// when somebody asked for the sound, so it happens at the sound button and nowhere else.
+function askedForSound() {
+  const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+  try {
+    if (session) session.type = "playback";
+  } catch {}
+}
+
 function notify() {
   listeners.forEach((listener) => listener());
 }
@@ -233,10 +257,20 @@ export const sound = {
     layer.stopTimer = window.setTimeout(() => sound.swirl(0), 160); // no new call within 160 ms: it has stopped
   },
 
-  isEnabled: () => enabled,
+  status(): SoundStatus {
+    if (!enabled) return "off";
+    return context?.state !== "running" && onTouch() ? "waiting" : "on";
+  },
 
+  /** The sound button: on and off, or the tap a phone was waiting for. */
   toggle() {
+    if (sound.status() === "waiting") {
+      askedForSound();
+      void sound.unlock().then(() => sound.play("reveal"));
+      return;
+    }
     enabled = !enabled;
+    if (enabled) askedForSound();
     try {
       localStorage.setItem(STORAGE_KEY, enabled ? "on" : "off");
     } catch {}
@@ -245,7 +279,7 @@ export const sound = {
     const ctx = enabled ? getContext() : context;
     if (ctx && output) {
       output.gain.cancelScheduledValues(ctx.currentTime);
-      output.gain.setTargetAtTime(enabled ? 0.9 : 0, ctx.currentTime, 0.005);
+      output.gain.setTargetAtTime(enabled ? LEVEL : 0, ctx.currentTime, 0.005);
     }
     notify();
   },
@@ -261,6 +295,8 @@ export const sound = {
 // So every real gesture wakes the audio if it is not running yet. Cheap once it runs.
 function wakeOnGesture(event: Event) {
   if (!event.isTrusted || !enabled || context?.state === "running") return;
+  // The sound button does this itself, or its click would find the sound on already and turn it off.
+  if (event.target instanceof Element && event.target.closest("[data-sound-toggle]")) return;
   const ctx = getContext();
   if (!ctx) return;
   try {

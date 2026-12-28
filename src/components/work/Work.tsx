@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/Button";
 import { RiseWords } from "@/components/motion/RiseWords";
 import { toOrantir } from "@/data/links";
+import { sound } from "@/lib/sound/engine";
 
 // "Work": what I make at ORANTIR. The stories are on orantir.com, so everything here goes there. Names, sentences and
 // pictures are the ones of orantir.com/en/work. On a wide screen it is a list next to one big picture that follows
@@ -20,6 +21,10 @@ const WORK = [
 
 export function Work() {
   const [active, setActive] = useState(0);
+  const show = (i: number) => {
+    if (i !== active) sound.play("cardDeal", i / (WORK.length - 1));
+    setActive(i);
+  };
 
   return (
     <section id="work" aria-labelledby="work-title" className="overflow-x-clip pt-16 pb-48 md:pt-20 md:pb-72">
@@ -39,8 +44,8 @@ export function Work() {
               <span aria-hidden className="block h-px bg-fg/20" />
               <a
                 href={toOrantir(path)}
-                onPointerEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
+                onPointerEnter={() => show(i)}
+                onFocus={() => show(i)}
                 className="block py-[18px] text-fg outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-fg"
               >
                 <span className="flex items-center justify-between gap-4 font-display text-[28px] leading-[1.15]">

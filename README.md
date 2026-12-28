@@ -45,7 +45,7 @@ src/
     GlassCursor.tsx       Liquid glass cursor, on every page: big lens on the hero, mini ball elsewhere, grows to fit buttons, links and icons
     Nav.tsx               Fixed menu: out of sight while the hero is on screen, fades in once it has scrolled behind the bar (always visible on pages without a hero)
     Button.tsx            A link as a pill, in the colours of the world it is in
-    SoundToggle.tsx       Sound on/off
+    SoundToggle.tsx       Sound on/off: in words during the intro ("Tap for sound" on a phone that still waits for a tap), a speaker in the menu
   data/                   types.ts: the shape of a project; getProjects.ts: reads them from Supabase; links.ts: where each one leads (orantir.com, with ?via=daaf so that site can show the way back, or a page here); school.ts: the texts and pictures of the school projects
   lib/
     glass/                WebGL lens (lens.ts), the painter that redraws what lies under it (scene.ts) and the magnet/snap logic (magnet.ts)
