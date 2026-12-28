@@ -5,11 +5,12 @@ import { toOrantir } from "@/data/links";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { sound } from "@/lib/sound/engine";
 import { Drip } from "@/components/motion/Drip";
+import { BreakSling } from "./BreakSling";
 import { OrantirLogo } from "./OrantirLogo";
 import { SHARDS, type Shard } from "./shards";
 
-// The way from my world into ORANTIR's. The screen stays still while you scroll: the D from the intro
-// comes flying in, hits the sea, the page cracks and falls apart, and behind it lies ORANTIR.
+// The way from my world into ORANTIR's. The screen stays still while you scroll or shoot (BreakSling.tsx): the D
+// from the intro hits the sea, the page cracks and falls apart, and behind it lies ORANTIR.
 //
 // `SCROLL` is how long that takes. The rest are moments on the way, from 0 (the section fills the screen)
 // to 1 (it lets go again).
@@ -75,7 +76,6 @@ export function BreakThrough({ children }: { children?: ReactNode }) {
   const track = useRef<HTMLElement>(null);
   const world = useRef<HTMLDivElement>(null); // everything that is ORANTIR's, for the colours of the menu
   const stage = useRef<HTMLDivElement>(null);
-  const letter = useRef<HTMLSpanElement>(null);
   const last = useRef(0);
   const underMenu = useRef(false); // whether this world lies behind the menu bar
   const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
@@ -83,19 +83,13 @@ export function BreakThrough({ children }: { children?: ReactNode }) {
   // Straight to the elements, without a render for every frame.
   const show = (progress: number) => {
     const element = stage.current;
-    if (!element || !letter.current) return;
-    const fly = between(progress, 0.04, HIT);
+    if (!element) return;
     const broken = between(progress, CRACKED, FALLEN);
     element.style.setProperty("--crack", String(between(progress, HIT, CRACKED)));
     element.style.setProperty("--break", String(broken));
     element.toggleAttribute("data-broken", broken > 0);
     element.toggleAttribute("data-open", progress > OPEN);
     dressMenu(underMenu.current, progress > OPEN);
-    // The D comes from behind you: huge and see-through at first, then it hits, and drops into the hole.
-    const away = 1 - fly;
-    const gone = between(broken, 0, 0.35);
-    letter.current.style.transform = `translate(-50%, -50%) scale(${(1 + away * away * 9) * (1 - gone)}) rotate(${away * -70 + gone * 120}deg)`;
-    letter.current.style.opacity = String(Math.min(1, fly * 1.6));
   };
 
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
@@ -175,10 +169,8 @@ export function BreakThrough({ children }: { children?: ReactNode }) {
                 <ShardPiece key={shard.outline} shard={shard} />
               ))}
             </div>
-            <span ref={letter} className="absolute top-1/2 left-1/2 font-blur text-[clamp(90px,15vw,220px)] leading-none text-[#e8f1f5] opacity-0">
-              D
-            </span>
           </div>
+          <BreakSling track={track} progress={scrollYProgress} hit={HIT} cracked={CRACKED} fallen={FALLEN} />
         </div>
       </section>
       {children}

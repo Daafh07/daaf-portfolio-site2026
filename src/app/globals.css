@@ -209,6 +209,7 @@ html:has(#top) .site-nav:not([data-past-hero]):not(:has(:focus-visible)) {
 [data-stage]:not([data-open]) .break-text {
   opacity: 0;
   transform: translateY(12px);
+  pointer-events: none; /* the glass is still in front of it */
 }
 
 /* One line, drawn by hand (LineDrawing.tsx, OrantirWorld.tsx). --drawn is how far, from 0 to 1; without

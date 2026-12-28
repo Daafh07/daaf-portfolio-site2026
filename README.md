@@ -34,19 +34,19 @@ src/
     hero/                 The hero: wordmark and the six floating icons (positions in stickers.ts)
     intro/                The intro, see below
     about/                "Who I am": one big sentence, my story, and photos you can pull and that shoot back (all the feel in PULL, in PullPhoto.tsx)
-    orantir/              The way into ORANTIR's world: the D flies in, the sea cracks and falls apart (shards.ts), and O/ unfolds to ORANTIR/. The moments are at the top of BreakThrough.tsx. Behind it OrantirWorld.tsx: why I started ORANTIR, along one line that draws itself while you scroll (route.ts works out the stretches between the drawings, drawings.ts holds the drawings), and the hill with the fox that leads back to my own world
+    orantir/              The way into ORANTIR's world: you shoot the D through the glass, or just scroll (BreakSling.tsx, the feel is in FEEL), the sea cracks and falls apart (shards.ts), and O/ unfolds to ORANTIR/. The moments are at the top of BreakThrough.tsx. Behind it OrantirWorld.tsx: why I started ORANTIR, along one line that draws itself while you scroll (route.ts works out the stretches between the drawings, drawings.ts holds the drawings), and the hill with the fox that leads back to my own world
     work/                 "Work": what I make at ORANTIR, as a list with one big picture (on a phone: a row you swipe). Each leads to its page on orantir.com
     vision/               What I believe in, in words that light up while you scroll
     school/               "Made at school": every project is a screen on the beach at its own hour of the day (Scene.tsx, devices.tsx). On the project page you can try something: AylaMemory, RaceSwitch, TileWall or AttendanceRing
     path/                 "How I got here": a string for everything I started, that you can pluck; it stops where something ended (the texts are in Path.tsx, the feel of a string in FEEL, in PathString.tsx)
     contact/              "Let's build something" (data/contact.ts has the email and the two links) and the closing wordmark
-    Footer.tsx            The footer on every page: pages, the projects (from Supabase), elsewhere, colophon
+    Footer.tsx            The footer on every page: ORANTIR and the mail address, the sections, the work (data/work.ts), the school projects (from Supabase), and the way back to the game with the D
     motion/               Reveal (lifts content in when it scrolls into view), RiseWords, Drip (the wave at the top of a section) LiveDot, and World (a section in its own colours; the menu takes them over while it is there)
     GlassCursor.tsx       Liquid glass cursor, on every page: big lens on the hero, mini ball elsewhere, grows to fit buttons, links and icons
     Nav.tsx               Fixed menu: out of sight while the hero is on screen, fades in once it has scrolled behind the bar (always visible on pages without a hero)
     Button.tsx            A link as a pill, in the colours of the world it is in
     SoundToggle.tsx       Sound on/off: in words during the intro ("Tap for sound" on a phone that still waits for a tap), a speaker in the menu
-  data/                   types.ts: the shape of a project; getProjects.ts: reads them from Supabase; links.ts: where each one leads (orantir.com, with ?via=daaf so that site can show the way back, or a page here); school.ts: the texts and pictures of the school projects
+  data/                   types.ts: the shape of a project; getProjects.ts: reads them from Supabase; links.ts: the way to orantir.com (with ?via=daaf so that site can show the way back); work.ts: what I make at ORANTIR; school.ts: the texts and pictures of the school projects
   lib/
     glass/                WebGL lens (lens.ts), the painter that redraws what lies under it (scene.ts) and the magnet/snap logic (magnet.ts)
     sound/                Web Audio engine, the sound designs (no audio files; one-shot sounds, and a continuous "swirl" layer that follows how fast something moves) and the vibration that goes with them

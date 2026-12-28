@@ -5,20 +5,12 @@ import { useState } from "react";
 import { Button } from "@/components/Button";
 import { RiseWords } from "@/components/motion/RiseWords";
 import { toOrantir } from "@/data/links";
+import { WORK } from "@/data/work";
 import { sound } from "@/lib/sound/engine";
 
-// "Work": what I make at ORANTIR. The stories are on orantir.com, so everything here goes there. Names, sentences and
-// pictures are the ones of orantir.com/en/work. On a wide screen it is a list next to one big picture that follows
+// "Work": what I make at ORANTIR. The stories are on orantir.com, so everything here goes there (data/work.ts).
+// On a wide screen it is a list next to one big picture that follows
 // the name you point at; on a smaller one you slide along the pictures.
-const WORK = [
-  { slug: "intermezzo", path: "/work/intermezzo", name: "Intermezzo ice cream", line: "A planner, a team app and an iPad in the shop for two ice cream shops in Tilburg." },
-  { slug: "ros", path: "/work/ros", name: "ROS", line: "The contacts were never gone. They were sitting in 107,000 emails." },
-  { slug: "praktijk-mosie", path: "/work/praktijk-mosie-project-1", name: "Praktijk Mosie", line: "A familiar look, rearranged for more calm, overview and ease of use." },
-  { slug: "marea-soft-touch", path: "/work/marea-soft-touch", name: "Marea Soft Touch", line: "An address, email and a first website for a new practice in Goirle." },
-  { slug: "wivon", path: "/work/wivon", name: "WIVON", line: "A chimney sweeping company lets AI prepare the planning, the worklists and the email." },
-  { slug: "internetneeds", path: "/editions/internetneeds", name: "InternetNeeds", line: "Our own product: a place to share what the internet is still missing." },
-];
-
 export function Work() {
   const [active, setActive] = useState(0);
   const show = (i: number) => {

@@ -206,7 +206,7 @@ export function GlassCursor() {
     const click = (event: MouseEvent) => {
       if (document.documentElement.dataset.intro === "playing" || !(event.target instanceof Element)) return;
       const control = event.target.closest('a[href], button, [role="button"], [data-glass-snap], [data-intro-target="sticker"]');
-      if (!control || control.closest('[disabled], [aria-disabled="true"], [inert], [data-sound-toggle]')) return;
+      if (!control || control.closest('[disabled], [aria-disabled="true"], [inert], [data-sound-toggle], [data-glass-ignore]')) return;
       void sound.unlock().then(() => sound.play("glassClick"));
     };
     const leave = (event: PointerEvent) => { if (!event.relatedTarget) hide(); };
