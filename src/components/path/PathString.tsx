@@ -14,12 +14,12 @@ export type Pluck = (place: number, pull: number) => void;
 const WAVES = 6;
 const POINTS = 56; // how many points the line is drawn with
 const FEEL = {
-  far: 36, // px the string can be pulled
+  far: 32, // px the string can be pulled
   speed: [3.6, 6.2], // swings per second of the whole string, for the lowest and the highest one
   fade: 1.5, // how fast it comes to rest: higher is sooner
   grow: 1100, // ms in which it runs from its start to the side of the screen
 };
-const HEIGHT = 88; // px of the strip that listens to the pointer
+const HEIGHT = 72; // px of the strip that listens to the pointer
 const REST = HEIGHT / 2;
 
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));

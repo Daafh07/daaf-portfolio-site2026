@@ -1,4 +1,5 @@
 import { Button } from "@/components/Button";
+import { Drip } from "@/components/motion/Drip";
 import { LiveDot } from "@/components/motion/LiveDot";
 import { Reveal } from "@/components/motion/Reveal";
 import { RiseWords } from "@/components/motion/RiseWords";
@@ -16,8 +17,9 @@ const NETWORKS = [
 
 export function Contact() {
   return (
-    <section id="contact" className="overflow-x-clip pt-10">
-      <div className="mx-auto w-full max-w-[1080px] px-6">
+    <section id="contact" className="relative bg-bg">
+      <Drip color="var(--bg)" index={0} />
+      <div className="mx-auto w-full max-w-[1080px] px-6 pt-12 md:pt-20">
         <h2 className="font-display text-[clamp(44px,7vw,100px)] leading-[1.02] text-balance text-fg">
           <RiseWords text="Let’s build something." />
         </h2>
@@ -49,7 +51,7 @@ export function Contact() {
         </div>
       </div>
 
-      <div className="px-6 pt-24 pb-6 [container-type:inline-size] md:pt-40 md:pb-3">
+      <div className="overflow-x-clip px-6 pt-24 pb-6 [container-type:inline-size] md:pt-40 md:pb-3">
         <ClosingWordmark />
       </div>
     </section>

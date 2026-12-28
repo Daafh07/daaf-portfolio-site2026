@@ -5,8 +5,8 @@ import { PullPhoto } from "./PullPhoto";
 // them. Every photo can be pulled and shoots back, like the D in the intro.
 export function About() {
   return (
-    <section id="about" className="overflow-x-clip px-6 pt-16 pb-28 md:pt-28 md:pb-44">
-      <div className="mx-auto grid max-w-[1180px] grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-12 md:gap-x-8 md:gap-y-16">
+    <section id="about" className="overflow-x-clip pt-16 pb-28 md:pt-28 md:pb-44">
+      <div className="mx-auto grid max-w-[1080px] grid-cols-2 gap-x-5 px-6 gap-y-12 md:grid-cols-12 md:gap-x-8 md:gap-y-16">
         <h2 className="col-span-2 font-display text-[clamp(40px,6.3vw,88px)] leading-[1.02] text-fg md:col-span-8">
           <RiseWords text={"I’ve been building websites since I\u00a0was thirteen."} />
         </h2>

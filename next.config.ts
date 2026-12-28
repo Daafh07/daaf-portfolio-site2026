@@ -16,11 +16,8 @@ const ownHosts = [
 ];
 
 const nextConfig: NextConfig = {
-  // The project pages of the old site: the work of ORANTIR is on orantir.com now, school is on the homepage.
-  redirects: () => [
-    ...["intermezzo", "internetneeds"].map((slug) => ({ source: `/projects/${slug}`, destination: projectLink(slug), permanent: false })),
-    { source: "/projects/:slug", destination: "/#school", permanent: false },
-  ],
+  // These two had a page on the old site; the work of ORANTIR is on orantir.com now.
+  redirects: () => ["intermezzo", "internetneeds"].map((slug) => ({ source: `/projects/${slug}`, destination: projectLink(slug), permanent: false })),
   allowedDevOrigins: ownHosts,
   cacheComponents: true,
   partialPrefetching: true,

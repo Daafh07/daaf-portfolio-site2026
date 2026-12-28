@@ -5,9 +5,8 @@ import { Drip } from "@/components/motion/Drip";
 import { RiseWords } from "@/components/motion/RiseWords";
 import { PathString, type Pluck } from "./PathString";
 
-// "How I got here": every start is a string that runs off the right side of the screen, because it still goes on.
-// Each one begins a little later than the one before it. The longer it has been going, the thicker the string and
-// the lower its note, as on a guitar. What has ended has a string that stops (`reach`, a part of the screen), and
+// "How I got here", a list whose lines are strings. Each one runs off the right side of the screen, because it still
+// goes on. The longer it has been going, the thicker the string and the lower its note, as on a guitar. What has ended has a string that stops (`reach`, a part of the screen), and
 // what is still a secret is only dots.
 type Start = { title: string; since: string; body: string; weight: number; reach?: number; dotted?: boolean };
 const STARTS: Start[] = [
@@ -28,19 +27,18 @@ export function Path() {
   return (
     <section id="experience" aria-labelledby="path-title" className="relative bg-bg">
       <Drip color="var(--bg)" index={0} />
-      <div className="overflow-x-clip pt-16 pb-36 md:pt-20 md:pb-52">
+      <div className="overflow-x-clip pt-16 pb-44 md:pt-20 md:pb-64">
       <div className="mx-auto w-full max-w-[1080px] px-6">
         <h2 id="path-title" className="max-w-[10em] font-display text-[clamp(40px,6.3vw,88px)] leading-[1.02] text-balance text-fg">
           <RiseWords text="One thing led to another." />
         </h2>
 
-        <ol className="mt-20 flex flex-col gap-12 md:mt-28 md:gap-14">
+        <ol className="mt-12 md:mt-16">
           {STARTS.map(({ title, since, body, weight, reach, dotted }, i) => (
-            // On a phone the steps are small, so the text keeps its room.
-            <li key={title} className="ml-[calc(var(--step)*14px)] md:ml-[calc(var(--step)*8%)]" style={{ "--step": i } as React.CSSProperties}>
-              <div className="lg:flex lg:items-end lg:gap-10">
-                <h3 className="shrink-0 font-display text-[34px] leading-none text-fg md:text-[52px]">{title}</h3>
-                <div className="mt-3 max-w-[25rem] text-[16px] leading-[1.55] font-normal text-pretty md:text-[17px] lg:mt-0">
+            <li key={title} className="pt-3 md:pt-4">
+              <div className="grid gap-x-10 gap-y-1.5 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-baseline">
+                <h3 className="font-display text-[34px] leading-none text-fg md:text-[48px]">{title}</h3>
+                <div className="max-w-[34rem] text-[17px] leading-[1.55] text-pretty">
                   <p className="font-medium text-fg">{since}</p>
                   <p className="text-sub">{body}</p>
                 </div>
@@ -50,7 +48,7 @@ export function Path() {
           ))}
         </ol>
 
-        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-14">
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-8">
           <button
             type="button"
             onClick={strum}

@@ -3,11 +3,12 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Drip } from "@/components/motion/Drip";
 import { CONTACT } from "@/data/contact";
 import { getProjects } from "@/data/getProjects";
-import { projectLink } from "@/data/links";
+import { projectLink, toOrantir } from "@/data/links";
+import { schoolProject } from "@/data/school";
 
 // The footer, on every page: four columns (the pages, the projects, where else to find me, and how
 // this site is made), under water: it washes over the end of every page. The projects come from
-// Supabase; each links to its story on orantir.com, or to the school projects on the homepage. On a phone the columns wrap two by two.
+// Supabase; each links to its story on orantir.com, and a school project to its own page here. On a phone the columns wrap two by two.
 const PAGES = [
   { href: "/#about", label: "About" },
   { href: "/#orantir", label: "ORANTIR" },
@@ -36,7 +37,7 @@ function Column({ title, index, children }: { title: string; index: number; chil
 export async function Footer() {
   const projects = await getProjects();
   const elsewhere = [
-    { label: "orantir.com", href: "https://orantir.com" },
+    { label: "orantir.com", href: toOrantir() },
     { label: "LinkedIn", href: CONTACT.linkedin },
     { label: "Instagram", href: CONTACT.instagram },
   ];
@@ -56,19 +57,18 @@ export async function Footer() {
         <Column title="Projects" index={1}>
           {projects.map((project) => (
             <Link key={project.slug} href={projectLink(project.slug)} className={LINK}>
-              {project.name}
+              {schoolProject(project.slug)?.name ?? project.name}
             </Link>
           ))}
         </Column>
         <Column title="Elsewhere" index={2}>
-          {elsewhere.map(({ label, href }) =>
-            href ? (
-              <a key={label} href={href} target="_blank" rel="noreferrer" className={LINK}>
-                {label}
-              </a>
-            ) : (
-              <span key={label}>{label}</span>
-            ),
+          {elsewhere.map(
+            ({ label, href }) =>
+              href && (
+                <a key={label} href={href} target="_blank" rel="noreferrer" className={LINK}>
+                  {label}
+                </a>
+              ),
           )}
         </Column>
         <Column title="Colophon" index={3}>

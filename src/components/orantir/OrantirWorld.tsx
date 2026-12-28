@@ -3,7 +3,7 @@
 import { useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { sound } from "@/lib/sound/engine";
-import { ORANTIR } from "@/data/links";
+import { toOrantir } from "@/data/links";
 import { DRAWINGS, type Drawing } from "./drawings";
 import { LineDrawing, WashFilter } from "./LineDrawing";
 import { across, along, through, type Point } from "./route";
@@ -25,7 +25,7 @@ const STOPS: Stop[] = [
     title: "Room for my own ideas",
     body: "InternetNeeds began as a private project: a place to write down what the internet is still missing. Now it is the first product ORANTIR released.",
     drawing: DRAWINGS.launch,
-    link: { label: "About InternetNeeds", href: `${ORANTIR}/editions/internetneeds` },
+    link: { label: "About InternetNeeds", href: toOrantir("/editions/internetneeds") },
   },
 ];
 
@@ -73,6 +73,8 @@ export function OrantirWorld() {
     if (!element) return;
 
     const measure = () => {
+      // On the way to another page this section is hidden and its parts are already gone: nothing to measure.
+      if (!heading.current || !hill.current || !element.offsetWidth) return;
       const origin = element.getBoundingClientRect();
       const box = (target: Element) => {
         const rect = target.getBoundingClientRect();
@@ -97,8 +99,8 @@ export function OrantirWorld() {
         const end = place(line.getPointAtLength(length));
         return { start, end, into: onward(start, place(line.getPointAtLength(5))), out: onward(end, place(line.getPointAtLength(length - 5))) };
       });
-      const under = box(heading.current!);
-      const ground = box(hill.current!);
+      const under = box(heading.current);
+      const ground = box(hill.current);
       const landing = { x: LANDING.x * origin.width, y: ground.top + LANDING.y * (ground.bottom - ground.top) };
 
       const list: Stretch[] = [];

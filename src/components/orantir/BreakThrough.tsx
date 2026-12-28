@@ -1,6 +1,7 @@
 "use client";
 
 import { useMotionValueEvent, useScroll } from "motion/react";
+import { toOrantir } from "@/data/links";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { sound } from "@/lib/sound/engine";
 import { Drip } from "@/components/motion/Drip";
@@ -149,7 +150,7 @@ export function BreakThrough({ children }: { children?: ReactNode }) {
                 and products of our own.
               </p>
               <a
-                href="https://orantir.com/en"
+                href={toOrantir()}
                 className="mt-8 inline-flex h-12 items-center rounded-full bg-[#121411] px-6 font-[family-name:var(--font-geist)] text-[16px] font-medium text-[#F7F4EC] transition-transform duration-[120ms] ease-out active:scale-[0.97]"
               >
                 Visit orantir.com

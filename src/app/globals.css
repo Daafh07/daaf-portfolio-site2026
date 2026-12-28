@@ -11,13 +11,47 @@
   --sun: #e9dfc8; /* the sand of ORANTIR */
 }
 
-/* Under water: the intro, the page that breaks, and the footer. Everything inside takes these colours. */
-.sea {
+/* The worlds. A section with one of these classes takes its colours, and so does the menu while it is over it
+   (World.tsx). Under water: the intro, the page that breaks, what I believe in, and the footer. */
+.sea,
+html[data-world="sea"] .site-nav {
   --bg: var(--sea);
   --raised: #3f6379;
   --fg: #e8f1f5;
   --sub: #dae6ec;
   --muted: #b8cbd6;
+}
+/* On the beach: school. */
+.sand,
+html[data-world="sand"] .site-nav {
+  --bg: #ebe3d1;
+  --raised: #f6f1e5;
+  --fg: #15150f;
+  --sub: #322f27;
+  --muted: #5a5548;
+}
+/* The skies above three of the school projects. */
+.dawn,
+html[data-world="dawn"] .site-nav {
+  --bg: #dce8ee;
+  --raised: #f0f6f9;
+}
+.sage,
+html[data-world="sage"] .site-nav {
+  --bg: #c2cab6;
+  --raised: #d3dac9;
+  --sub: #242a22;
+}
+.mist,
+html[data-world="mist"] .site-nav {
+  --bg: #a7bdca;
+  --raised: #bfd0da;
+  --sub: #1b262c;
+}
+.sand {
+  background-color: var(--bg);
+}
+.sea {
   background-color: var(--sea);
   color: var(--fg);
 }
@@ -283,6 +317,12 @@ html:has(#top) .site-nav:not([data-past-hero]):not(:has(:focus-visible)) {
   opacity: 0;
 }
 
+/* The fox on the beach is small, so its line is thicker on its sheet. */
+.beach-fox .pen {
+  stroke-width: 3.6;
+  fill: #f7f4ec;
+}
+
 /* While ORANTIR's world is behind the menu, the menu wears its colours (BreakThrough.tsx sets this). */
 .site-nav {
   background-color: color-mix(in oklab, var(--bg) 92%, transparent);
@@ -292,12 +332,6 @@ html[data-world="orantir"] .site-nav {
   --raised: #eeeae0;
   --fg: #121411;
   --sub: #2e322b;
-}
-html[data-world="sea"] .site-nav {
-  --bg: var(--sea);
-  --raised: #3f6379;
-  --fg: #e8f1f5;
-  --sub: #dae6ec;
 }
 
 /* Less motion: no break at all, just ORANTIR. */

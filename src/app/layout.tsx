@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // The intro gate script sets data-intro on <html> before hydration.
-    <html lang="en" className={`${blur.variable} ${manrope.variable} ${geist.variable}`} suppressHydrationWarning>
+    <html data-scroll-behavior="smooth" lang="en" className={`${blur.variable} ${manrope.variable} ${geist.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: introGateScript }} />
         {/* Without JavaScript nothing can reveal itself, so show it. */}

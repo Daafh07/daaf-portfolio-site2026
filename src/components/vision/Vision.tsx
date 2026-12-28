@@ -3,6 +3,7 @@
 import { useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { useEffect, useRef } from "react";
 import { Drip } from "@/components/motion/Drip";
+import { World } from "@/components/motion/World";
 
 // What I believe in, under water. The words light up one by one while you scroll, as if you read them aloud, and a
 // line is drawn under the last two.
@@ -11,7 +12,6 @@ const ENDING = "the last word.";
 const DIM = 0.3; // how light a word is before its turn
 
 export function Vision() {
-  const section = useRef<HTMLElement>(null);
   const text = useRef<HTMLHeadingElement>(null);
   const still = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: text, offset: ["start 0.82", "end 0.55"] });
@@ -25,22 +25,10 @@ export function Vision() {
   useMotionValueEvent(scrollYProgress, "change", read);
   useEffect(() => read(scrollYProgress.get()));
 
-  // The menu takes the colour of the sea for as long as it is over it.
-  useEffect(() => {
-    const page = document.documentElement;
-    const leave = () => page.dataset.world === "sea" && delete page.dataset.world;
-    const observer = new IntersectionObserver(([entry]) => void (entry.isIntersecting ? (page.dataset.world = "sea") : leave()), { rootMargin: "-36px 0px -95% 0px" });
-    if (section.current) observer.observe(section.current);
-    return () => {
-      observer.disconnect();
-      leave();
-    };
-  }, []);
-
   return (
-    <section ref={section} id="vision" aria-label="What I believe in" className="sea relative">
+    <World name="sea" id="vision" aria-label="What I believe in" className="relative">
       <Drip color="var(--sea)" index={2} />
-      <div className="mx-auto max-w-[1080px] px-6 pt-20 pb-56 md:pt-32 md:pb-80">
+      <div className="mx-auto max-w-[1080px] px-6 pt-20 pb-56 md:pt-28 md:pb-72">
         <h2 ref={text} className="vision max-w-[17em] font-display text-[clamp(34px,5.6vw,78px)] leading-[1.1] text-pretty text-fg">
           {BELIEF.split(" ").map((word, i) => (
             <span key={i}>
@@ -55,6 +43,6 @@ export function Vision() {
           </span>
         </h2>
       </div>
-    </section>
+    </World>
   );
 }
